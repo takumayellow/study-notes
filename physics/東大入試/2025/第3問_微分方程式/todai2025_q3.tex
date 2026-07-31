@@ -1,0 +1,536 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\geometry{top=20mm, bottom=20mm, left=20mm, right=20mm}
+
+\newcommand{\dd}{\mathrm{d}}
+
+% ================================================================ 図：装置の骨組み
+% #1 ピストン板の左端 x，#2 台車の速度表示（TikZ コード），#3 時刻ラベル，#4 容器内部（TikZ コード）
+\newcommand{\rigI}[4]{%
+  \draw[thick] (1.0,0) -- (10.1,0);
+  \foreach \x in {1.2,1.6,...,9.9} \draw[gray!70] (\x,0) -- (\x-0.22,-0.22);
+  % 断熱容器（左が開いた箱・床に固定）
+  \draw[thick] (4.2,0.10) -- (8.9,0.10) -- (8.9,2.10) -- (4.2,2.10);
+  \draw[thick] (4.9,0.10) -- (4.9,0);
+  \draw[thick] (8.4,0.10) -- (8.4,0);
+  % ストッパー（容器の開口部の突起）
+  \fill[black!55] (4.2,1.78) rectangle (4.45,2.10);
+  \fill[black!55] (4.2,0.10) rectangle (4.45,0.42);
+  #4
+  % ピストンとロッド
+  \draw[thick,fill=gray!45] (#1,0.12) rectangle (#1+0.15,2.08);
+  \draw[thick] (#1-1.85,1.10) -- (#1,1.10);
+  \draw[thick] (#1-1.85,0.70) -- (#1-1.85,1.50);
+  % 台車
+  \draw[thick,fill=gray!20] (#1-3.10,0.34) rectangle (#1-1.88,1.34);
+  \draw[thick,fill=white] (#1-2.80,0.17) circle (0.17);
+  \draw[thick,fill=white] (#1-2.18,0.17) circle (0.17);
+  #2
+  \node[anchor=west] at (-0.5,1.1) {\footnotesize $#3$};
+}
+% 設問Ⅱ 用（容器を右へ伸ばし，中央に固定壁を置く）
+\newcommand{\rigII}[4]{%
+  \draw[thick] (1.0,0) -- (10.3,0);
+  \foreach \x in {1.2,1.6,...,10.1} \draw[gray!70] (\x,0) -- (\x-0.22,-0.22);
+  \draw[thick] (4.2,0.10) -- (9.05,0.10) -- (9.05,2.10) -- (4.2,2.10);
+  \draw[thick] (4.9,0.10) -- (4.9,0);
+  \draw[thick] (8.6,0.10) -- (8.6,0);
+  \fill[black!55] (4.2,1.78) rectangle (4.45,2.10);
+  \fill[black!55] (4.2,0.10) rectangle (4.45,0.42);
+  \fill[black!70] (6.75,0.10) rectangle (6.90,2.10);
+  #4
+  \draw[thick,fill=gray!45] (#1,0.12) rectangle (#1+0.15,2.08);
+  \draw[thick] (#1-1.85,1.10) -- (#1,1.10);
+  \draw[thick] (#1-1.85,0.70) -- (#1-1.85,1.50);
+  \draw[thick,fill=gray!20] (#1-3.10,0.34) rectangle (#1-1.88,1.34);
+  \draw[thick,fill=white] (#1-2.80,0.17) circle (0.17);
+  \draw[thick,fill=white] (#1-2.18,0.17) circle (0.17);
+  #2
+  \node[anchor=west] at (-0.5,1.1) {\footnotesize $#3$};
+}
+% ================================================================ 図：v–t グラフの選択肢
+% #1 S字の係数（0=直線，正=両端で急，負=中央で急），#2 終端の速度，#3 番号
+\newcommand{\vtchoice}[3]{%
+  \draw[->] (0,-1.45) -- (0,1.15) node[anchor=south east] {\footnotesize $v$};
+  \draw[->] (-0.15,0) -- (3.65,0) node[anchor=north west] {\footnotesize $t$};
+  \draw[dashed,gray] (0,0.7) -- (3.45,0.7);
+  \draw[dashed,gray] (0,-0.7) -- (3.45,-0.7);
+  \node[anchor=east] at (-0.06,0.7) {\footnotesize $v_0$};
+  \node[anchor=east] at (-0.06,-0.7) {\footnotesize $-v_0$};
+  \draw[dashed,gray] (0.8,0.78) -- (0.8,-1.4);
+  \draw[dashed,gray] (2.8,0.78) -- (2.8,-1.4);
+  \node[anchor=north] at (0.8,-1.42) {\footnotesize $t_0$};
+  \node[anchor=north] at (2.8,-1.42) {\footnotesize $t_2$};
+  \draw[very thick] (0.12,0.7) -- (0.8,0.7);
+  \draw[very thick] plot[variable=\q,domain=0:1,samples=90]
+    ({0.8+2*\q},{0.7+(#2-0.7)*(\q+#1*sin(360*\q)/6.28319)});
+  \draw[very thick] (2.8,#2) -- (3.45,#2);
+  \node at (1.8,-2.0) {#3};
+}
+
+\title{東京大学 令和7(2025)年度 前期日程 理科 物理 第3問\\\large ―― 微分方程式による解答（グラフ9択の裏側） ――}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent
+出典：東京大学「令和7(2025)年度第2次学力試験問題」理科（物理 第3問）。
+問題文は公表 PDF に基づき，図は本稿で描き直した。
+
+\section*{問題}
+
+\noindent
+運動する台車とピストンつき容器の中の単原子分子理想気体に関する以下の設問に答えよ．
+ただし，断熱変化において気体の圧力 $p$ と体積 $V$ についてポアソンの法則
+「$pV^{5/3}=\text{一定}$」が成り立つことを用いてよい．気体定数を $R$ とする．
+台車と床との摩擦，およびピストンの質量は無視できる．ピストンつき容器の外側は真空である．
+台車の速度は右向きを正とする．
+
+\subsection*{Ⅰ}
+
+\noindent
+図~\ref{fig:r7-3-1}のように，なめらかに動くピストンつきの断熱容器が水平な床に固定されており，
+この容器に 1 モルの単原子分子理想気体が封入されている．はじめ，容器内の気体の体積は $V_0$，
+温度は $T_0$ であり，ピストンはストッパーの位置で静止している．このピストンに向かって
+質量 $m$ の台車を速度 $v_0$ で運動させる．
+
+\noindent
+　この台車がピストンに接した時刻を $t_0$ とする．時刻 $t_0$ の後，台車はピストンを押し込み，
+気体の体積が $V_1$，温度が $T_1$ となったところで速度が $0$ となった．この時刻を $t_1$ とする．
+その後，台車はピストンに押し返されて，気体の体積が $V_0$ に戻った時刻 $t_2$ で
+ピストンから離れた．
+
+\medskip
+\noindent(1)　時刻 $t_0$ における台車の運動エネルギー $K_0$ と容器内の気体の内部エネルギー
+$U_0$ を $m$，$v_0$，$T_0$，$V_0$，$R$ のうち必要なものを用いてそれぞれ表せ．
+
+\medskip
+\noindent(2)　$T_1$ と $T_0$ の比 $\dfrac{T_1}{T_0}$ を $K_0$ と $U_0$ のみを用いて表せ．
+
+\medskip
+\noindent(3)　$V_1$ と $V_0$ の比 $\dfrac{V_1}{V_0}$ を $K_0$ と $U_0$ のみを用いて表せ．
+
+\medskip
+\noindent(4)　時刻 $t$ と台車の速度 $v$ との関係を表すグラフとして最も適切なものを
+図~\ref{fig:r7-3-2}の①～⑨の中から選び，その理由も述べよ．
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.70]
+  \begin{scope}[shift={(0,6.0)}]
+    \rigI{4.45}{\draw[->,thick] (1.5,1.7) -- ++(1.0,0)
+        node[midway,anchor=south] {\footnotesize $v=v_0$};}{t=t_0}{%
+      \fill[gray!12] (4.60,0.12) rectangle (8.9,2.08);
+      \node at (6.75,1.10) {\footnotesize $V_0,\ T_0$};}
+  \end{scope}
+  \begin{scope}[shift={(0,3.0)}]
+    \rigI{5.95}{\node[anchor=south] at (3.45,1.7) {\footnotesize $v=0$};}{t=t_1}{%
+      \fill[gray!12] (6.10,0.12) rectangle (8.9,2.08);
+      \node at (7.50,1.10) {\footnotesize $V_1,\ T_1$};}
+  \end{scope}
+  \begin{scope}
+    \rigI{4.45}{\draw[<-,thick] (1.5,1.7) -- ++(1.0,0)
+        node[midway,anchor=south] {\footnotesize $v=-v_0$};}{t=t_2}{%
+      \fill[gray!12] (4.60,0.12) rectangle (8.9,2.08);
+      \node at (6.75,1.10) {\footnotesize $V_0$};}
+  \end{scope}
+  \node[anchor=west] at (0.6,8.75) {\footnotesize 真空};
+  \node[anchor=east] at (4.6,8.75) {\footnotesize ストッパー};
+  \draw[gray] (4.45,8.62) -- (4.34,8.20);
+  \node[anchor=west] at (5.0,8.75) {\footnotesize ピストン};
+  \draw[gray] (5.05,8.62) -- (4.58,8.20);
+  \node[anchor=west] at (7.5,8.75) {\footnotesize 断熱容器};
+\end{tikzpicture}
+\caption{設問Ⅰ の装置（原文の図3—1）。左の車輪つきの箱が質量$m$の台車，その右のロッドつきの
+灰色の板がピストンである。断熱容器は床に固定されており，外側は真空である。
+ピストンはストッパーより左には出られないので，気体の体積は $V_0$ が上限になる。
+原文は $t<t_0$ と $t>t_2$ を含む5段だが，ここでは $t_0,t_1,t_2$ の3段に絞った。}
+\label{fig:r7-3-1}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}[shift={(0,0)}]     \vtchoice{0}{-0.7}{①}  \end{scope}
+  \begin{scope}[shift={(4.9,0)}]   \vtchoice{0.75}{-0.7}{②}  \end{scope}
+  \begin{scope}[shift={(9.8,0)}]   \vtchoice{-0.75}{-0.7}{③}  \end{scope}
+  \begin{scope}[shift={(0,-3.6)}]   \vtchoice{0}{-0.42}{④}  \end{scope}
+  \begin{scope}[shift={(4.9,-3.6)}] \vtchoice{0.75}{-0.42}{⑤}  \end{scope}
+  \begin{scope}[shift={(9.8,-3.6)}] \vtchoice{-0.75}{-0.42}{⑥}  \end{scope}
+  \begin{scope}[shift={(0,-7.2)}]   \vtchoice{0}{-0.98}{⑦}  \end{scope}
+  \begin{scope}[shift={(4.9,-7.2)}] \vtchoice{0.75}{-0.98}{⑧}  \end{scope}
+  \begin{scope}[shift={(9.8,-7.2)}] \vtchoice{-0.75}{-0.98}{⑨}  \end{scope}
+\end{tikzpicture}
+\caption{設問Ⅰ(4)の選択肢（原文の図3—2）。列は $t_0$〜$t_2$ の曲がり方（左＝等加速度の直線，
+中＝減速が両端で最大，右＝減速が中央で最大）で，行は $t_2$ での速度（上＝ちょうど $-v_0$，
+中＝$|v|<v_0$，下＝$|v|>v_0$）で分かれている。}
+\label{fig:r7-3-2}
+\end{figure}
+
+\clearpage
+\subsection*{Ⅱ}
+
+\noindent
+図~\ref{fig:r7-3-3}のように，なめらかに動くピストンつきの断熱容器が水平な床に固定されている．
+容器の中央を固定壁で仕切り，左右の領域にそれぞれ 1 モルの単原子分子理想気体を封入した．はじめ，
+左右の領域内の気体はどちらも体積が $V_0$，温度が $T_0$ であり，ピストンはストッパーの位置で
+静止している．設問Ⅰと同様に，このピストンに向かって質量 $m$ の台車を速度 $v_0$ で運動させる．
+
+\noindent
+　台車が時刻 $t_0$ でピストンに接したのち，速度が $0$ となった時刻を $t_1$ とする．このとき
+左の領域の気体の温度は $T_1$ になった．この時刻 $t_1$ で台車の位置を固定し，そのまま充分長い
+時間待ったところ，固定壁を通じた熱の移動により左右の領域の気体の温度はどちらも $T_3$ になった．
+こののち，時刻 $t_3$ で台車の固定を解除したところ，台車はピストンに押されて左向きに動き始め，
+左側の領域の気体の体積が $V_0$ に戻った時刻 $t_4$ でピストンから離れた．このときの台車の速度を
+$v_4$ とする．
+
+\noindent
+　ピストンが動いていた時間 $t_1-t_0$ と $t_4-t_3$ は充分短く，この間の固定壁を通じての熱の移動は
+無視できる．
+
+\medskip
+\noindent(1)　台車がピストンから離れた時刻 $t_4$ における左右の領域の気体の温度はそれぞれ
+$T_4$，$T_3$ であった．$t_4$ 以降の時刻における台車の運動エネルギー $K_4$ を
+$R$，$T_3$，$T_4$ のうち必要なものを用いて表せ．
+
+\medskip
+\noindent(2)　気体の温度 $T_0$，$T_1$，$T_3$，$T_4$ の間に成り立つ大小関係を
+\[
+  T_\mathrm{A} \;\text{□}\; T_\mathrm{B} \;\text{□}\; T_\mathrm{C} \;\text{□}\; T_\mathrm{D}
+\]
+の形で書け．ただし，A，B，C，D にはそれぞれどの温度かを指定する数字
+（0，1，3，4）のいずれかがひとつずつ入り，各□には $=$（等号）または $<$（不等号）が入る．
+
+\medskip
+\noindent(3)　$v_4$ と $v_0$ の大きさの比を $e=\left|\dfrac{v_4}{v_0}\right|$ とする．
+時刻 $t_0$ における台車の運動エネルギー $K_0$ と左側の領域の気体の内部エネルギー $U_0$ のみを
+用いて $e$ を表せ．
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.63]
+  \begin{scope}[shift={(0,9.6)}]
+    \rigII{4.45}{\draw[->,thick] (1.5,1.7) -- ++(1.0,0)
+        node[midway,anchor=south] {\footnotesize $v=v_0$};}{t=t_0}{%
+      \fill[gray!12] (4.60,0.12) rectangle (6.75,2.08);
+      \fill[gray!12] (6.90,0.12) rectangle (9.05,2.08);
+      \node at (5.68,1.10) {\footnotesize $\substack{V_0\\ T_0}$};
+      \node at (7.98,1.10) {\footnotesize $\substack{V_0\\ T_0}$};}
+  \end{scope}
+  \begin{scope}[shift={(0,6.6)}]
+    \rigII{5.20}{\node[anchor=south] at (2.7,1.7) {\footnotesize $v=0$};}{t=t_1}{%
+      \fill[gray!12] (5.35,0.12) rectangle (6.75,2.08);
+      \fill[gray!12] (6.90,0.12) rectangle (9.05,2.08);
+      \node at (6.05,1.10) {\footnotesize $\substack{V_1\\ T_1}$};
+      \node at (7.98,1.10) {\footnotesize $\substack{V_0\\ T_0}$};}
+  \end{scope}
+  \begin{scope}[shift={(0,3.0)}]
+    \rigII{5.20}{\node[anchor=south] at (2.7,1.7) {\footnotesize $v=0$};}{t=t_3}{%
+      \fill[gray!12] (5.35,0.12) rectangle (6.75,2.08);
+      \fill[gray!12] (6.90,0.12) rectangle (9.05,2.08);
+      \node at (6.05,1.10) {\footnotesize $\substack{V_1\\ T_3}$};
+      \node at (7.98,1.10) {\footnotesize $\substack{V_0\\ T_3}$};}
+  \end{scope}
+  \begin{scope}
+    \rigII{4.45}{\draw[<-,thick] (1.5,1.7) -- ++(1.0,0)
+        node[midway,anchor=south] {\footnotesize $v=v_4$};}{t=t_4}{%
+      \fill[gray!12] (4.60,0.12) rectangle (6.75,2.08);
+      \fill[gray!12] (6.90,0.12) rectangle (9.05,2.08);
+      \node at (5.68,1.10) {\footnotesize $\substack{V_0\\ T_4}$};
+      \node at (7.98,1.10) {\footnotesize $\substack{V_0\\ T_3}$};}
+  \end{scope}
+  \node[anchor=west] at (7.6,12.3) {\footnotesize 断熱容器};
+  \node[anchor=east] at (6.3,12.3) {\footnotesize 固定壁};
+  \draw[gray] (6.35,12.2) -- (6.78,11.75);
+  \node[anchor=west] at (3.2,5.6) {\footnotesize （充分長い時間待つ）};
+  \draw[->,gray] (2.7,6.3) -- (2.7,5.3);
+\end{tikzpicture}
+\caption{設問Ⅱ の装置（原文の図3—3）。容器の中央が固定壁で仕切られ，左右にそれぞれ 1 モルの
+気体が入っている。$t_1$ で台車を固定して待つ間だけ固定壁を通じた熱の移動が起こり，
+ピストンが動いている間（$t_0$〜$t_1$，$t_3$〜$t_4$）は断熱変化として扱える。
+原文は $t<t_0$ と $t>t_4$ を含む6段だが，ここでは $t_0,t_1,t_3,t_4$ の4段に絞った。}
+\label{fig:r7-3-3}
+\end{figure}
+
+\clearpage
+\section*{解答方針}
+
+設問Ⅰ(1)〜(3)は「はじめ」と「終わり」だけを結ぶ問いなので，エネルギー保存とポアソンの法則で
+足りる。時刻 $t$ は登場しない。
+
+問題は(4)である。台車の速度を時刻の関数として問うので，保存則では原理的に届かない。
+必要なのは運動方程式そのもので，ピストンの断面積を $A$，押し込み量を $x$ とすれば
+\begin{equation}
+  m\frac{\dd v}{\dd t} = -p A = -p_0\left(\frac{V_0}{V_0-Ax}\right)^{5/3}A
+  \label{eq:ode}
+\end{equation}
+という非線形微分方程式になる（$p_0=RT_0/V_0$）。この方程式の $v(t)$ は初等関数で書けない。
+つまり(4)は「解けないから選ばせている」設問である。
+
+以下では \eqref{eq:ode} を出発点にして，(1)〜(3)がその第1積分に相当することを確認し，
+(4)の答は $v(t)$ を求めずに \eqref{eq:ode} の3つの性質から確定できることを示す。
+最後に数値解を実際に描いて突き合わせる。
+
+\section*{Ⅰ の解答}
+
+\subsection*{(1)}
+
+台車の運動エネルギーはそのまま
+\[
+  K_0 = \frac{1}{2}mv_0^2 .
+\]
+単原子分子理想気体 1 モルの内部エネルギーは $U=\frac{3}{2}RT$ なので
+\[
+  U_0 = \frac{3}{2}RT_0 .
+\]
+
+\subsection*{(2)}
+
+$t_0$ から $t_1$ までで台車は静止し，容器は断熱・外側は真空なので，台車の運動エネルギーは
+すべて気体の内部エネルギーに移る。
+\[
+  K_0 = U_1 - U_0 = \frac{3}{2}R(T_1-T_0) = U_0\left(\frac{T_1}{T_0}-1\right)
+  \quad\Longrightarrow\quad
+  \boxed{\ \frac{T_1}{T_0} = 1 + \frac{K_0}{U_0}\ }
+\]
+
+\subsection*{(3)}
+
+断熱変化なので $pV^{5/3}=$ 一定，かつ $pV=RT$ より $TV^{2/3}=$ 一定。したがって
+$\dfrac{T_1}{T_0}=\left(\dfrac{V_0}{V_1}\right)^{2/3}$ で，
+\[
+  \boxed{\ \frac{V_1}{V_0} = \left(1+\frac{K_0}{U_0}\right)^{-3/2}\ }
+\]
+
+\subsection*{(4)　運動方程式から読む}
+
+\paragraph{保存則が(1)〜(3)しか出せない理由。}
+\eqref{eq:ode}の両辺に $v=\dd x/\dd t$ を掛けて $x$ で積分すると
+\begin{equation}
+  \frac{1}{2}mv^2 = \frac{1}{2}mv_0^2 - \int_0^x p A\,\dd x'
+  = K_0 - \frac{3}{2}\bigl(pV-p_0V_0\bigr)
+  \label{eq:first}
+\end{equation}
+が得られる。これが(2)(3)で使ったエネルギー保存であり，正体は\textbf{運動方程式の第1積分}である。
+第1積分は $v$ と $x$ の関係しか与えないので，$t$ を含む問いには使えない。$t$ を得るには
+\begin{equation}
+  t - t_0 = \int_0^{x} \frac{\dd x'}{v(x')},\qquad
+  v(x) = \sqrt{v_0^2 - \frac{3\,p_0V_0}{m}\left[\left(1-\frac{Ax}{V_0}\right)^{-2/3}-1\right]}
+  \label{eq:quad}
+\end{equation}
+という求積が必要で，この積分は初等関数にならない。$v(t)$ の閉形式が存在しないから，
+出題は「描け」ではなく「選べ」になっている。
+
+\paragraph{しかし形は3つの性質で決まる。}
+\eqref{eq:ode}と\eqref{eq:first}から，$v(t)$ を求めずに次が言える。
+
+\begin{enumerate}
+  \item[(i)] \textbf{$t_2$ での速さはちょうど $v_0$。}\quad
+  \eqref{eq:first}で $x=0$ とすれば $v^2=v_0^2$。可逆断熱変化なので気体に渡したエネルギーは
+  全部返ってくる。よって $v(t_2)=-v_0$ で，行は上段（①②③）に決まる。
+  \item[(ii)] \textbf{$t_1$ の前後は時間反転で対称。}\quad
+  \eqref{eq:ode}は $v$ を含まず $x$ だけの関数なので，$t\mapsto 2t_1-t$ の置き換えで
+  $x(t)$ は不変，$v(t)$ は符号反転する。したがって $t_2-t_1=t_1-t_0$ であり，
+  グラフは点 $(t_1,0)$ に関して点対称になる。
+  \item[(iii)] \textbf{減速がもっとも大きいのは $t_1$。}\quad
+  \eqref{eq:ode}の右辺 $-pA$ は $x$ の単調減少関数（押し込むほど圧力が上がる）で，
+  $x$ は $t_1$ で最大になる。よって $\left|\dd v/\dd t\right|$ は
+  $t_0$ と $t_2$ で最小，$t_1$ で最大である。
+\end{enumerate}
+
+(iii) より，$v$–$t$ 曲線は $t_0$ 直後がゆるやかで $t_1$ で最も急，$t_2$ に向かってまた
+ゆるやかになる。すなわち $t_1$ を変曲点とする点対称な曲線で，列は右（③⑥⑨）。
+(i) の行と合わせて
+\[
+  \boxed{\ ③\ }
+\]
+
+理由としては (i)(iii) を書けばよい。すなわち「外部が真空で摩擦もないから可逆断熱変化であり，
+$t_2$ での速さは $v_0$ に戻る。また減速の大きさは気体の圧力に比例し，圧力は圧縮が最大の
+$t_1$ で最大になるので，傾きは $t_0,t_2$ で最小・$t_1$ で最大となる」。
+
+\paragraph{数値解。}
+無次元化して $m=v_0=p_0=V_0=A=1$（このとき $K_0/U_0=1/3$）として \eqref{eq:ode} を数値的に
+解いた結果が図~\ref{fig:sol-vt}である。$t_1$ を変曲点とする点対称な S 字で，$t_2$ で
+ちょうど $-v_0$ に達している。加速度は $\dd v/\dd t=-1.000$（両端）から $-2.053$（$t_1$）まで
+変化する。ただし $v$–$t$ 曲線だけを見ると等加速度の直線とよく似ていて，目で見分けるのは難しい。
+差がはっきり出るのは加速度で，図~\ref{fig:sol-vt}(b) のように $\dd v/\dd t$ は $t_1$ で最小・
+両端で最大，つまり減速の大きさが $t_1$ で最大になる。①なら加速度は水平線，②なら減速が
+$t_1$ で最小になるはずなので，どちらでもない。
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,x=3.2cm,y=1.7cm]
+  \draw[->] (0,-1.25) -- (0,1.25) node[anchor=south east] {$v/v_0$};
+  \draw[->] (-0.06,0) -- (1.45,0) node[anchor=north west] {$t$};
+  \draw[dashed,gray] (0,1) -- (1.30,1);
+  \draw[dashed,gray] (0,-1) -- (1.30,-1);
+  \draw[dashed,gray] (0.625,1.05) -- (0.625,-1.15);
+  \draw[dashed,gray] (1.25,1.05) -- (1.25,-1.15);
+  \node[anchor=east] at (-0.02,1) {$1$};
+  \node[anchor=east] at (-0.02,-1) {$-1$};
+  \node[anchor=north] at (0,-1.18) {$t_0$};
+  \node[anchor=north] at (0.625,-1.18) {$t_1$};
+  \node[anchor=north] at (1.25,-1.18) {$t_2$};
+  \draw[very thick] plot coordinates {
+    (0.0000,1.0000) (0.0625,0.9341) (0.1250,0.8611) (0.1875,0.7802) (0.2500,0.6911)
+    (0.3125,0.5935) (0.3750,0.4875) (0.4375,0.3736) (0.5000,0.2532) (0.5625,0.1279)
+    (0.6250,0.0000) (0.6875,-0.1279) (0.7500,-0.2532) (0.8125,-0.3736) (0.8750,-0.4875)
+    (0.9375,-0.5935) (1.0000,-0.6911) (1.0625,-0.7802) (1.1250,-0.8611) (1.1875,-0.9341)
+    (1.2500,-1.0000)};
+  \draw[dotted,thick,gray] (0,1) -- (1.25,-1);
+  \node[anchor=north] at (0.625,-1.45) {\footnotesize (a) $v$–$t$};
+  \begin{scope}[shift={(1.95,0)}]
+    \draw[->] (0,-1.25) -- (0,0.45) node[anchor=south east] {$\dd v/\dd t$};
+    \draw[->] (-0.06,0) -- (1.45,0) node[anchor=north west] {$t$};
+    \draw[dashed,gray] (0,-0.5) -- (1.30,-0.5);
+    \draw[dashed,gray] (0,-1.0264) -- (1.30,-1.0264);
+    \draw[dashed,gray] (0.625,0.05) -- (0.625,-1.15);
+    \draw[dashed,gray] (1.25,0.05) -- (1.25,-1.15);
+    \node[anchor=east] at (-0.02,-0.5) {\footnotesize $-1.00$};
+    \node[anchor=east] at (-0.02,-1.0264) {\footnotesize $-2.05$};
+    \node[anchor=north] at (0,-1.18) {$t_0$};
+    \node[anchor=north] at (0.625,-1.18) {$t_1$};
+    \node[anchor=north] at (1.25,-1.18) {$t_2$};
+    \draw[very thick] plot coordinates {
+      (0.0000,-0.5000) (0.0625,-0.5548) (0.1250,-0.6148) (0.1875,-0.6793)
+      (0.2500,-0.7469) (0.3125,-0.8152) (0.3750,-0.8807) (0.4375,-0.9392)
+      (0.5000,-0.9858) (0.5625,-1.0160) (0.6250,-1.0264) (0.6875,-1.0160)
+      (0.7500,-0.9858) (0.8125,-0.9392) (0.8750,-0.8807) (0.9375,-0.8152)
+      (1.0000,-0.7469) (1.0625,-0.6793) (1.1250,-0.6148) (1.1875,-0.5548)
+      (1.2500,-0.5000)};
+    \node[anchor=north] at (0.625,-1.45) {\footnotesize (b) $\dd v/\dd t$–$t$};
+  \end{scope}
+\end{tikzpicture}
+\caption{\eqref{eq:ode}の数値解（$m=v_0=p_0=V_0=A=1$，したがって $K_0/U_0=1/3$）。
+時間の単位は $mv_0/(p_0A)$，加速度の単位は $p_0A/m$。$t_1=0.625$，$t_2=1.250$ で，
+$t_2=2t_1$ が成り立っている。(a) の点線は比較のための等加速度直線で，$v$–$t$ 曲線と
+一見よく似ている。両者を分けているのは (b) の加速度で，$\dd v/\dd t$ は $t_1$ で最小（$-2.05$）・
+両端で最大（$-1.00$）――減速の大きさが $t_1$ で最大――になるため，$v$–$t$ 曲線は
+$t_1$ で最も急な点対称の S 字になる。①なら (b) は水平線，②なら (b) は $t_1$ で最大になる。}
+\label{fig:sol-vt}
+\end{figure}
+
+\section*{Ⅱ の解答}
+
+3 段階に分けて温度を追う。左の領域だけが体積を変え，右の領域は常に $V_0$ である。
+
+\begin{enumerate}
+  \item[段1] $t_0\to t_1$：左が断熱圧縮。$K_0$ がそのまま左の内部エネルギー増加になるので，
+  設問Ⅰ(2)と同じく $T_1 = T_0\left(1+\dfrac{K_0}{U_0}\right)$。体積は
+  $V_1=V_0\left(1+\dfrac{K_0}{U_0}\right)^{-3/2}$。
+  \item[段2] $t_1\to t_3$：台車を固定するので左右とも体積一定。仕事はゼロで，
+  固定壁を通じた熱移動だけが起こる。外側は断熱だから全内部エネルギーが保存し
+  \[
+    \frac{3}{2}RT_1 + \frac{3}{2}RT_0 = 2\cdot\frac{3}{2}RT_3
+    \quad\Longrightarrow\quad T_3 = \frac{T_1+T_0}{2}.
+  \]
+  \item[段3] $t_3\to t_4$：固定を解くと左が $V_1\to V_0$ へ断熱膨張する。$TV^{2/3}=$ 一定より
+  \[
+    T_4 = T_3\left(\frac{V_1}{V_0}\right)^{2/3} = T_3\cdot\frac{T_0}{T_1}.
+  \]
+\end{enumerate}
+
+\subsection*{(1)}
+
+段3 で左の気体が失った内部エネルギーがそのまま台車の運動エネルギーになる（右の領域は
+体積一定で熱も移動しないので寄与しない）。
+\[
+  \boxed{\ K_4 = \frac{3}{2}R\,(T_3-T_4)\ }
+\]
+
+\subsection*{(2)}
+
+$x\equiv K_0/U_0>0$ と置くと，上で求めた3つの温度は
+\[
+  \frac{T_1}{T_0}=1+x,\qquad
+  \frac{T_3}{T_0}=1+\frac{x}{2},\qquad
+  \frac{T_4}{T_0}=\frac{1+x/2}{1+x}
+\]
+である。差を取ると
+\[
+  T_0-T_4 = T_0\frac{x/2}{1+x}>0,\qquad
+  T_3-T_0 = T_0\frac{x}{2}>0,\qquad
+  T_1-T_3 = T_0\frac{x}{2}>0
+\]
+なので
+\[
+  \boxed{\ T_4 < T_0 < T_3 < T_1\ }
+\]
+$T_4<T_0$ に注意する。段2 で左の気体は熱を右に渡してしまうので，膨張して体積が $V_0$ に
+戻ったときの温度は最初より低い。
+
+\subsection*{(3)}
+
+$K_4 = \frac{3}{2}R(T_3-T_4) = U_0\left(\dfrac{T_3-T_4}{T_0}\right)$ に上の値を入れると
+\[
+  K_4 = U_0\left(1+\frac{x}{2}\right)\frac{x}{1+x} = K_0\,\frac{1+x/2}{1+x}
+\]
+（$U_0x=K_0$ を使った）。$e=\sqrt{K_4/K_0}$ だから
+\[
+  \boxed{\ e = \sqrt{\frac{2U_0+K_0}{2(U_0+K_0)}}\ }
+\]
+これは常に $1$ より小さい。台車が跳ね返る速さは必ず落ちる。
+
+\section*{「充分長い時間」が隠しているもの}
+
+設問Ⅱ の $t_1\to t_3$ は，実際には固定壁を通じた熱伝導の緩和過程である。壁のコンダクタンスを
+$\kappa$ とすれば，左右の温度 $T_\mathrm{L},T_\mathrm{R}$ は
+\[
+  \frac{3}{2}R\frac{\dd T_\mathrm{L}}{\dd t} = -\kappa\,(T_\mathrm{L}-T_\mathrm{R}),\qquad
+  \frac{3}{2}R\frac{\dd T_\mathrm{R}}{\dd t} = +\kappa\,(T_\mathrm{L}-T_\mathrm{R})
+\]
+に従う。和は保存し，差 $\Delta=T_\mathrm{L}-T_\mathrm{R}$ は
+$\dd\Delta/\dd t=-(2\kappa/\frac{3}{2}R)\Delta$ すなわち
+\[
+  \Delta(t) = (T_1-T_0)\,e^{-t/\tau},\qquad \tau=\frac{3R}{4\kappa}
+\]
+と指数的に減衰する。$T_3$ は $t\to\infty$ の極限値 $(T_1+T_0)/2$ にほかならない。
+
+問題文の「充分長い時間待った」は，この時定数 $\tau$ を持つ過渡応答をまるごと消すための
+装置である。同じく「$t_1-t_0$ と $t_4-t_3$ は充分短く」は，$\tau$ に比べてピストンの
+移動時間が短いという条件で，$\kappa$ を一切与えずに問題を閉じさせている。
+連立1階微分方程式を持ち出さずに済ませる代償として，$T_3$ に達するまでの
+時間発展は問えなくなっている。
+
+\section*{手数の比較}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & 想定解法 & 微分方程式 \\
+\midrule
+Ⅰ(1)(2)(3) & エネルギー保存＋ポアソン & 第1積分（同じ式が出る） \\
+Ⅰ(4) & 9 択から選ぶ & \eqref{eq:ode}の3性質で形が決まる \\
+Ⅰ(4)の $v(t)$ & 求められない & 数値解で描ける（閉形式はない） \\
+Ⅱ(1)(2)(3) & 温度の代数計算 & 同じ（微分方程式の出番なし） \\
+Ⅱ の緩和過程 & 「充分長い時間」で回避 & $\tau=3R/4\kappa$ の指数減衰 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+微分方程式の利得は設問Ⅰ(4)に集中している。ここは想定解法でも「圧力が最大なのは $t_1$」
+という定性的な議論に頼るしかない箇所で，運動方程式\eqref{eq:ode}を書いてしまえば
+その議論が式から直に読める。逆に設問Ⅱ は温度の代数計算だけで閉じるので，
+微分方程式を持ち出す利点はない。
+
+\section*{検算}
+
+本稿の全式は \texttt{scripts/verify.py} の \texttt{assert} で固定してある。
+
+\begin{itemize}
+  \item 設問Ⅰ(2)(3)：sympy でポアソンの法則から $T_1/T_0$，$V_1/V_0$ を導出。
+  \item 設問Ⅰ(4)：\texttt{scipy.integrate.solve\_ivp} で \eqref{eq:ode} を解き，
+  $v(t_2)=-v_0$（誤差 $10^{-12}$），$t_1=t_2/2$，$v(x)$ が\eqref{eq:first}と一致すること，
+  $\dd v/\dd t$ が $t_1$ で最小になることを確認。$t_1$ は\eqref{eq:quad}の数値求積とも一致する。
+  \item 設問Ⅱ：3 段階の温度を sympy で追い，$T_4<T_0<T_3<T_1$ と
+  $e=\sqrt{(2U_0+K_0)/(2(U_0+K_0))}<1$ を確認。
+\end{itemize}
+
+\end{document}

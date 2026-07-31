@@ -1,0 +1,488 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\geometry{top=20mm, bottom=20mm, left=20mm, right=20mm}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vA}{v_\mathrm{A}}
+\newcommand{\vB}{v_\mathrm{B}}
+\newcommand{\uA}{u_\mathrm{A}}
+\newcommand{\uB}{u_\mathrm{B}}
+
+% ---- ベルトコンベアの骨組み（#1 = 傾角のラベル）
+\newcommand{\beltbase}[1]{%
+  \draw[thick] (-0.2,0) -- (9.7,0);
+  \foreach \x in {0.0,0.4,...,9.6} \draw[gray!70] (\x,0) -- (\x-0.22,-0.22);
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    \coordinate (RL) at (0,0);
+    \coordinate (RU) at (8.0,0);
+    \fill[gray!12] (0,-0.3) rectangle (8.0,0.3);
+    \draw[thick] (0,0.3) -- (8.0,0.3);
+    \draw[thick] (0,-0.3) -- (8.0,-0.3);
+    \draw[thick,fill=white] (RL) circle (0.3);
+    \draw[thick,fill=white] (RU) circle (0.3);
+    \coordinate (S1) at (1.4,-0.3);
+    \coordinate (S2) at (6.6,-0.3);
+  \end{scope}
+  \draw[thick] (S1) -- (S1 |- 0,0);
+  \draw[thick] (S2) -- (S2 |- 0,0);
+  \draw[dashed] (RL) -- ++(2.3,0);
+  \draw[->] ($(RL)+(1.6,0)$) arc (0:24:1.6);
+  \node at ($(RL)+(1.86,0.24)$) {\small $#1$};
+  \node[below=1pt] at (8.9,0) {\small 床};
+}
+% ---- ベルトが動いている印（ローラーの回転矢印と速さ V）
+\newcommand{\beltrun}{%
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    \draw[->,thick] (152:0.52) arc (152:28:0.52);
+    \draw[->,thick] ([shift={(8.0,0)}]152:0.52) arc (152:28:0.52);
+    \draw[->,very thick] (2.9,0.52) -- (5.1,0.52)
+      node[midway,above=1pt] {\small ベルト上面の速さ $V$};
+  \end{scope}
+}
+% ---- 同じ印だが，ベルト上に物体が並ぶ図のために速さ V の矢印を下面側に置く
+\newcommand{\beltrunlow}{%
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    \draw[->,thick] (152:0.52) arc (152:28:0.52);
+    \draw[->,thick] ([shift={(8.0,0)}]152:0.52) arc (152:28:0.52);
+    \draw[->,very thick] (3.4,-0.75) -- (5.6,-0.75)
+      node[midway,below=1pt] {\small 速さ $V$};
+  \end{scope}
+}
+
+\title{東京大学 令和6(2024)年度 前期日程 理科 物理 第1問\\\large ―― 微分方程式とラプラス変換による解答 ――}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent
+出典：東京大学「令和6(2024)年度第2次学力試験問題」理科（物理 第1問）。
+問題文は公表 PDF に基づき，図は本稿で描き直した。
+
+\section*{問題}
+
+\noindent
+図~\ref{fig:r6-1}のように，十分に長いベルトをもつベルトコンベアをベルトと床とのなす角が
+$\theta\left(0<\theta<\dfrac{\pi}{2}\right)$となるように水平な床に固定する．ベルトのなす斜面に
+沿った$x$軸を斜面上向きが正になるようにとる．$x$軸は常に床に対して静止している．このベルト上の
+物体の運動を考える．物体 A の質量は$m$である．また，ベルトと物体 A との間の静止摩擦係数は$\mu$，
+動摩擦係数は$\mu'$である．物体は$x$軸方向にのみ運動し，回転しないものとする．特に断りの無い限り，
+物体の座標や速度はこの$x$軸に対して定義する．重力加速度を$g$とし，物体の大きさや空気抵抗は無視して
+よい．
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \beltbase{\theta}
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    \draw[->,very thick] (1.6,1.25) -- (7.4,1.25) node[right=1pt] {\small $x$};
+    \foreach \s in {2.4,3.4,4.4,5.4,6.4} \draw (\s,1.13) -- (\s,1.37);
+    \node[above=3pt] at (2.4,1.37) {\small $O$};
+  \end{scope}
+  \node[left=1pt] at (0.75,1.55) {\small ベルト};
+  \draw[->,gray] (0.95,1.4) -- (1.75,1.05);
+\end{tikzpicture}
+\caption{ベルトコンベアと$x$軸のとり方（原文の図1—1）。}
+\label{fig:r6-1}
+\end{figure}
+
+\subsection*{Ⅰ}
+
+\noindent
+はじめに図~\ref{fig:r6-2}のように，$\theta=\theta_1$とし，ベルトが静止しているときの物体 A の
+運動を考える．$x=0$において物体 A に初速度$v_0(v_0>0)$を与えたところ，物体 A は斜面に沿って上昇
+した後，再び$x=0$に戻った．
+
+\medskip
+\noindent(1)　物体 A が最高点に到達したときの$x$座標を求めよ．
+
+\medskip
+\noindent(2)　物体 A が$x=0$に戻ったときの速度を$\mu'$，$v_0$，$\theta_1$，$m$，$g$のうち必要な
+ものを用いて表せ．
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \beltbase{\theta_1}
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    \draw[thick,fill=gray!35] (3.6,0.3) rectangle ++(0.9,0.52);
+    \node[above=2pt] at (4.05,0.82) {\small 物体 A（質量 $m$）};
+  \end{scope}
+  \node[right=1pt] at (7.9,1.3) {\small ベルトは静止};
+\end{tikzpicture}
+\caption{ベルトが静止している場合（原文の図1—2）。ベルトと物体 A の間の静止摩擦係数は$\mu$，
+動摩擦係数は$\mu'$である。}
+\label{fig:r6-2}
+\end{figure}
+
+\subsection*{Ⅱ}
+
+\noindent
+次に，図~\ref{fig:r6-3}のように$\theta=\theta_2$とし，一定の速度$V(V>0)$でベルトが動いている
+ときの物体 A の運動を考える．
+
+\medskip
+\noindent(1)　時刻$t=0$に物体 A を初速度$0$でベルトにおいたところ，物体 A は斜面上向きに移動し
+始めた．物体 A の速度を時刻$t(t>0)$の関数として表せ．
+
+\medskip
+\noindent(2)　$x=0$において物体 A に初速度$-v_0(0<v_0<V)$を与えたところ，物体 A は斜面に沿って
+下降した後，再び$x=0$に戻った．物体 A が$x=0$に戻ったときの速度を求めよ．
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \beltbase{\theta_2}
+  \beltrun
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    \draw[thick,fill=gray!35] (6.0,0.3) rectangle ++(0.9,0.52);
+    \node[above=2pt] at (6.45,0.82) {\small 物体 A};
+  \end{scope}
+\end{tikzpicture}
+\caption{ベルトが速さ$V$で斜面上向きに動く場合（原文の図1—3）。摩擦係数は図~\ref{fig:r6-2}と同じ。}
+\label{fig:r6-3}
+\end{figure}
+
+\subsection*{Ⅲ}
+
+\noindent
+図~\ref{fig:r6-4}のように$\theta=\theta_3$とし，ばね定数$k$のばねでつながれた物体 A と物体 B を
+ベルト上におく．物体 A は物体 B より常に高い位置にある．ベルトは一定の速度$V(V>0)$で動いている．
+物体 B の質量は$m$で，物体 B とベルトとの間に摩擦はない．ばねは均質であり，ばねの質量は無視できる．
+
+\noindent
+　ばねを自然長から長さ$d_0$だけ伸ばした状態で，物体 A および物体 B を速度$0$でベルトにおいたところ，
+二つの物体は$x$軸に対して静止し続けた．
+
+\medskip
+\noindent(1)　$d_0$を$V$，$\theta_3$，$m$，$g$，$k$のうち必要なものを用いて表せ．
+
+\medskip
+\noindent(2)　$\mu'$を$V$，$\theta_3$，$m$，$g$，$k$のうち必要なものを用いて表せ．
+
+\medskip
+\noindent
+　次に物体 B の速度を$0$から$V$に瞬間的に変えた．この時刻を$t=0$とする．物体 A は時刻
+$t_1(t_1>0)$にはじめてベルトと同じ速度になった．物体 A および物体 B の速度をそれぞれ
+$\vA$および$\vB$とする．
+
+\medskip
+\noindent(3)　時刻$t(0<t<t_1)$における物体 A と物体 B の重心 G の速度
+$v_\mathrm{G}=\dfrac{\vA+\vB}{2}$を$t$，$V$，$\theta_3$，$m$，$g$，$k$の
+うち必要なものを用いて表せ．
+
+\medskip
+\noindent(4)　時刻$t(0<t<t_1)$における物体 A および物体 B の運動は，重心 G から見るとそれぞれ
+単振動とみなせる．このことを用いて$0<t<t_1$における$\vB$および$t_1$を，それぞれ$t$，
+$V$，$\theta_3$，$m$，$g$，$k$のうち必要なものを用いて表せ．ここで，重心 G から物体 A および
+物体 B までの距離がともに$d$だけ減少すると，物体 A がばねから受ける力は$2kd$変化することを用いても
+よい．
+
+\medskip
+\noindent
+　時刻$t_1$以降，物体 A はベルトに対して静止し続けた．
+
+\medskip
+\noindent(5)　時刻$t(t>t_1)$における$\vB$を$t$，$V$，$\theta_3$，$m$，$g$，$k$のうち
+必要なものを用いて表せ．
+
+\medskip
+\noindent(6)　物体 A がベルトに対して静止し続けるために$\mu$が満たすべき条件を，$V$，$\theta_3$，
+$m$，$g$，$k$のうち必要なものを用いて表せ．
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \beltbase{\theta_3}
+  \beltrunlow
+  \begin{scope}[shift={(1.0,0.8)},rotate=24]
+    % 物体 B（下側，摩擦なし）
+    \draw[thick,fill=gray!25,rounded corners=3pt] (2.5,0.3) rectangle ++(0.8,0.5);
+    % ばね
+    \draw[thick] (3.3,0.55) -- (3.55,0.55);
+    \draw[thick] (3.55,0.55)
+      \foreach \i in {0,1,2,3,4,5} { -- ++(0.1,0.17) -- ++(0.1,-0.34) -- ++(0.1,0.17) };
+    \draw[thick] (5.35,0.55) -- (5.6,0.55);
+    % 物体 A（上側，摩擦あり）
+    \draw[thick,fill=gray!35] (5.6,0.3) rectangle ++(0.9,0.52);
+    \node[above=1pt] at (2.9,0.8) {\small 物体 B};
+    \node[above=1pt] at (6.05,0.82) {\small 物体 A};
+    \node[above=6pt] at (4.30,0.72) {\small ばね定数 $k$};
+  \end{scope}
+\end{tikzpicture}
+\caption{ばねでつながれた2物体（原文の図1—4）。ベルト上面は速さ$V$で斜面上向きに動く。
+物体 A・B の質量はともに$m$である。物体 A だけが
+ベルトとの摩擦（静止$\mu$，動$\mu'$）を受け，物体 B とベルトの間に摩擦はない。物体 A は物体 B より
+常に高い位置にある。}
+\label{fig:r6-4}
+\end{figure}
+
+\clearpage
+\section*{解答方針}
+
+設問Ⅰ・Ⅱ で物体にはたらく力はすべて定数（重力成分と動摩擦力）である。加速度が一定なので
+等加速度運動の公式で足り，微分方程式を持ち出す意味はない。
+
+設問Ⅲ で状況が変わる。ばねが入って力が位置に依存し，しかも自由度が 2 になる。
+このとき保存則は本数が足りない。実際，この系で書ける保存則は
+\begin{align}
+  &\text{重心の運動量：} & m\vA + m\vB &= mV, \label{eq:P}\\
+  &\text{力学的エネルギー：} & \frac{1}{2}m\vA^2 + \frac{1}{2}m\vB^2 + \frac{1}{2}kr^2 &= \frac{1}{2}mV^2
+  \label{eq:E}
+\end{align}
+の 2 本だけで（$r$ はばねの伸びのつり合いの値からのずれ），どちらも$t$を含まない。
+$\vA(t)$，$\vB(t)$ という時刻の関数を問う設問(4)(5)に，$t$ を含まない関係式は原理的に届かない。
+
+だから問題文は設問(4)で「重心 G から見ると単振動とみなせる」と宣言し，
+「距離が$d$減ると力は$2kd$変化する」というばね定数の換算まで与えている。この誘導は
+微分方程式を解かせないための代替物である。以下ではその誘導を使わずに解く。
+
+\section*{Ⅰ の解答}
+
+斜面上向きを正とする。上昇中は重力成分と動摩擦力がともに斜面下向きなので，加速度は
+$-g(\sin\theta_1+\mu'\cos\theta_1)$ の一定値である。
+
+\medskip
+\noindent\textbf{(1)}　$v^2-v_0^2=2ax$ より，最高点の座標は
+\[
+  x_{\max} = \frac{v_0^{\,2}}{2g\left(\sin\theta_1+\mu'\cos\theta_1\right)}.
+\]
+
+\medskip
+\noindent\textbf{(2)}　下降中は動摩擦力が斜面上向きに転じるので加速度は
+$-g(\sin\theta_1-\mu'\cos\theta_1)$ となる。$x=0$ に戻ったときの速度は斜面下向きで
+\[
+  v = -\,v_0\sqrt{\frac{\sin\theta_1-\mu'\cos\theta_1}{\sin\theta_1+\mu'\cos\theta_1}}.
+\]
+「再び$x=0$に戻った」という設定は $\tan\theta_1>\mu'$ を含意する。摩擦による散逸
+$2\mu' mg\cos\theta_1\,x_{\max}$ を初期運動エネルギーから差し引いても同じ結果になる。
+
+\section*{Ⅱ の解答}
+
+\noindent\textbf{(1)}　物体 A はベルトより遅いので，ベルトに対しては斜面下向きに滑っている。
+したがって動摩擦力は斜面上向きで，加速度は
+$a_{\mathrm{II}}=g(\mu'\cos\theta_2-\sin\theta_2)$ の一定値である（斜面上向きに動き出したという
+設定が $\mu'>\tan\theta_2$ を保証する）。ベルトと同速になる時刻を
+$t_\ast = V/a_{\mathrm{II}}$ として
+\[
+  v(t) = \begin{cases}
+    g\left(\mu'\cos\theta_2-\sin\theta_2\right)t, & 0<t<t_\ast,\\[2pt]
+    V, & t \ge t_\ast .
+  \end{cases}
+\]
+
+\medskip
+\noindent\textbf{(2)}　初速度が $-v_0$ で $0<v_0<V$ なので，物体 A の速度は運動の全区間で $V$ 未満に
+とどまる。つまりベルトに対する相対速度の向きは一度も変わらず，動摩擦力は常に斜面上向きのままである。
+加速度は全区間で $a_{\mathrm{II}}$ の一定値だから，等加速度運動の対称性により同じ位置に戻ったときの
+速さは初速と等しい。向きは斜面上向きで
+\[
+  v = +v_0 .
+\]
+摩擦力の向きが途中で反転しないことがこの設問の要点であり，$0<v_0<V$ という条件がそれを保証している。
+
+\clearpage
+\section*{Ⅲ の解答}
+
+\subsection*{つり合い ―― (1)(2)}
+
+ばねの伸びを$\ell$とすると，A は B より上にあるので，伸びたばねは A を斜面下向きに，
+B を斜面上向きに引く。静止しているとき $\ell=d_0$ である。
+
+物体 B には摩擦がないので，B のつり合いは重力成分とばねの力だけで決まる。
+\[
+  k d_0 - mg\sin\theta_3 = 0
+  \qquad\Longrightarrow\qquad
+  \boxed{\,d_0 = \frac{mg\sin\theta_3}{k}\,}
+\]
+
+物体 A は静止しているが，ベルトは速さ$V$で上向きに動いているので，A はベルトに対して
+斜面下向きに滑っている。よって A が受ける摩擦力は\textbf{動摩擦力}で，向きは斜面上向き，
+大きさは $\mu' mg\cos\theta_3$ である。A のつり合いは
+\[
+  \mu' mg\cos\theta_3 = mg\sin\theta_3 + k d_0 = 2mg\sin\theta_3
+  \qquad\Longrightarrow\qquad
+  \boxed{\,\mu' = 2\tan\theta_3\,}
+\]
+静止しているのに動摩擦力がはたらく点に注意する。ベルトが動いているので相対滑りがある。
+
+\subsection*{運動方程式 ―― 定数項が消えること}
+
+$t>0$ について，つり合いの位置からのずれを$\uA$，$\uB$とおく。ばねの伸びは
+$\ell = d_0 + (\uA-\uB)$ である。$0<t<t_1$ では A はまだベルトより遅いので動摩擦力は
+上向きのまま一定値 $\mu' mg\cos\theta_3 = 2mg\sin\theta_3$ をとる。したがって
+\begin{align}
+  m\ddot{\uA} &= \underbrace{2mg\sin\theta_3}_{\text{動摩擦}} - \underbrace{mg\sin\theta_3}_{\text{重力}}
+    - k\left(d_0 + \uA - \uB\right) = -k\left(\uA-\uB\right), \label{eq:A}\\
+  m\ddot{\uB} &= -\,mg\sin\theta_3 + k\left(d_0+\uA-\uB\right) = +k\left(\uA-\uB\right). \label{eq:B}
+\end{align}
+つり合いの条件 $kd_0=mg\sin\theta_3$ と $\mu' mg\cos\theta_3=2mg\sin\theta_3$ を代入すると，
+重力・摩擦・ばねの自然長という定数項が\textbf{すべて消える}。残るのはばねのずれだけである。
+つり合いの位置を原点に取るという操作だけで，$\theta_3$ も $\mu'$ も $g$ も式から姿を消す。
+初期条件は
+\[
+  \uA(0)=\uB(0)=0,\qquad \dot{\uA}(0)=0,\qquad \dot{\uB}(0)=V .
+\]
+
+\subsection*{解法1：連立微分方程式をそのまま解く ―― (3)(4)}
+
+\eqref{eq:A}+\eqref{eq:B} と \eqref{eq:A}$-$\eqref{eq:B} を作る。$r\equiv\uA-\uB$ とおくと
+\[
+  \ddot{\uA}+\ddot{\uB} = 0, \qquad \ddot{r} = -\frac{2k}{m}\,r .
+\]
+第1式から $\dot{\uA}+\dot{\uB}$ は一定で，初期値は $0+V=V$。よって
+\[
+  \boxed{\,v_\mathrm{G} = \frac{\vA+\vB}{2} = \frac{V}{2}\quad(\text{一定})\,}
+\]
+これが(3)の答である。「外力の和が$0$だから重心は等速」と見抜く必要はなく，2 本の式を足した
+副産物として出てくる。
+
+第2式は角振動数
+\[
+  \omega = \sqrt{\frac{2k}{m}}
+\]
+の単振動である。係数の$2$は，$r$ が\textbf{2 物体の相対座標}なので $\uA$ と $\uB$ の両方から
+$-kr$，$+kr$ が寄って来ることに由来する。問題文のヒント「距離が$d$減ると力は$2kd$変化」は
+この$2$を言い換えたものにすぎない。$r(0)=0$，$\dot r(0)=\dot{\uA}(0)-\dot{\uB}(0)=-V$ より
+\[
+  r(t) = -\frac{V}{\omega}\sin\omega t .
+\]
+これを\eqref{eq:A}に戻せば $\dot{\vA} = -\dfrac{k}{m}r = \dfrac{kV}{m\omega}\sin\omega t$ で，
+$\vA(0)=0$ を使って
+\[
+  \vA = \frac{kV}{m\omega^{2}}\left(1-\cos\omega t\right) = \frac{V}{2}\left(1-\cos\omega t\right)
+\]
+（$m\omega^2=2k$ を用いた）。$\vA+\vB=V$ より
+\[
+  \boxed{\,\vB = \frac{V}{2}\left(1+\cos\left(\sqrt{\frac{2k}{m}}\;t\right)\right)\,}
+\]
+A がはじめてベルトと同じ速さ$V$になるのは $\cos\omega t=-1$ のときだから
+\[
+  \boxed{\,t_1 = \frac{\pi}{\omega} = \pi\sqrt{\frac{m}{2k}}\,}
+\]
+このとき $\vB(t_1)=0$ で，B は瞬間的に静止している。
+
+\subsection*{解法2：ラプラス変換 ―― 洞察を代数に置き換える}
+
+解法1でも「和と差を作る」という一手が要る。ラプラス変換を使うとその一手すら要らなくなり，
+$p$ についての連立1次方程式を解くだけになる。
+
+$W_\mathrm{A}(p)=\mathcal{L}[\vA]$，$W_\mathrm{B}(p)=\mathcal{L}[\vB]$ とおく。
+$r(0)=0$ かつ $\dot r = \vA-\vB$ だから
+$\mathcal{L}[r] = \dfrac{W_\mathrm{A}-W_\mathrm{B}}{p}$ である。\eqref{eq:A}\eqref{eq:B}を
+そのまま変換して
+\[
+  m\left(pW_\mathrm{A} - 0\right) = -\,k\,\frac{W_\mathrm{A}-W_\mathrm{B}}{p},
+  \qquad
+  m\left(pW_\mathrm{B} - V\right) = +\,k\,\frac{W_\mathrm{A}-W_\mathrm{B}}{p}.
+\]
+辺々加えると右辺が消えて $mp\left(W_\mathrm{A}+W_\mathrm{B}\right)=mV$，すなわち
+\[
+  W_\mathrm{A}+W_\mathrm{B} = \frac{V}{p}.
+\]
+$1/p$ は定数$V$の変換だから，これは「重心が等速」を意味する。物理的洞察としてではなく，
+連立方程式の解として出てくる。辺々引くと
+\[
+  mp\left(W_\mathrm{A}-W_\mathrm{B}\right) + mV = -\frac{2k}{p}\left(W_\mathrm{A}-W_\mathrm{B}\right)
+  \quad\Longrightarrow\quad
+  W_\mathrm{A}-W_\mathrm{B} = -\frac{Vp}{p^{2}+\omega^{2}},\qquad \omega^2=\frac{2k}{m}.
+\]
+2 式から
+\[
+  W_\mathrm{A} = \frac{V}{2}\left(\frac{1}{p}-\frac{p}{p^2+\omega^2}\right),
+  \qquad
+  W_\mathrm{B} = \frac{V}{2}\left(\frac{1}{p}+\frac{p}{p^2+\omega^2}\right)
+\]
+となり，部分分数分解が済んだ形で得られる。$\mathcal{L}^{-1}[1/p]=1$，
+$\mathcal{L}^{-1}[p/(p^2+\omega^2)]=\cos\omega t$ を使えば
+\[
+  \vA = \frac{V}{2}\left(1-\cos\omega t\right),\qquad
+  \vB = \frac{V}{2}\left(1+\cos\omega t\right)
+\]
+で解法1と一致する。ここで使った物理は運動方程式\eqref{eq:A}\eqref{eq:B}と初期条件だけであり，
+重心・相対座標という座標変換も，単振動という予備知識も使っていない。
+
+\subsection*{段が切り替わったあと ―― (5)}
+
+$t>t_1$ では A はベルトと一体で動くので $\vA=V$（一定）。$s\equiv t-t_1$ とし，
+ばねの伸びのつり合いからのずれを $\xi$ とおくと，$\dot\xi = \vA-\vB = V-\vB$ かつ
+$m\dot{\vB} = k\xi$ である。この 2 式から
+\[
+  \ddot{\xi} = -\,\dot{\vB} = -\frac{k}{m}\,\xi
+  \qquad\Longrightarrow\qquad
+  \omega_2 = \sqrt{\frac{k}{m}} .
+\]
+角振動数が$\omega$から$\omega_2$へ$1/\sqrt2$倍になる。A がベルトに固定されて動かなくなったので，
+振動する質量が 2 物体から B 1 個に減った（換算質量 $m/2$ から $m$ へ）ためである。
+$t_1$ で $\xi=0$，$\vB=0$ だったから $\xi(0)=0$，$\dot\xi(0)=V$ で
+\[
+  \xi = \frac{V}{\omega_2}\sin\omega_2 s
+  \qquad\Longrightarrow\qquad
+  \boxed{\,\vB = V-\dot\xi = V\left(1-\cos\left(\sqrt{\frac{k}{m}}\,(t-t_1)\right)\right)\,}
+\]
+
+\subsection*{すべらない条件 ―― (6)}
+
+$t>t_1$ で A がベルトに対して静止し続けるには，A に必要な静止摩擦力が最大静止摩擦力を
+超えないことが要る。A には重力成分 $mg\sin\theta_3$ とばねの力 $k\ell$ がともに斜面下向きに
+はたらくので，必要な摩擦力は $f = mg\sin\theta_3 + k\ell$ である。$\ell$ の最大値は
+\[
+  \ell_{\max} = d_0 + \frac{V}{\omega_2} = d_0 + V\sqrt{\frac{m}{k}}
+\]
+だから，$f$ の最大値は $2mg\sin\theta_3 + V\sqrt{km}$ となる。条件 $f_{\max}\le\mu mg\cos\theta_3$ より
+\[
+  \boxed{\,\mu \ \ge\ 2\tan\theta_3 + \frac{V\sqrt{km}}{mg\cos\theta_3}\,}
+\]
+第1項は静止を保つのに必要な最低限（$\mu'$ と同じ値）で，第2項がばねの振動による上乗せである。
+
+\section*{保存則では届かないこと}
+
+\eqref{eq:P}\eqref{eq:E}に上で求めた$\vA$，$\vB$，$r$を代入すると，どちらも$t$を含まない恒等式に
+なる。保存則は$t$についての情報を持たないので，これを何本組み合わせても$\vA(t)$は出てこない。
+自由度 2 の系の時間発展を決めるには 4 個の積分定数が必要で，保存則 2 本では足りない。
+
+この不足を埋める方法が 2 つある。問題文は「重心から見ると単振動」という答の形を与えて埋めた。
+微分方程式は運動方程式 2 本と初期条件 4 個から埋める。後者は暗記も見抜きも要らない。
+
+\section*{手数の比較}
+
+設問(3)(4)について，各解法で必要な手数を並べる。
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & 想定解法（誘導つき） & 微分方程式・ラプラス変換 \\
+\midrule
+必要な着想 & 外力の和が$0$と気づく & なし \\
+ & 重心系で単振動と見抜く & なし \\
+ & 換算されたばね定数$2k$を使う & なし（式の係数として出る） \\
+\midrule
+実際の手続き & つり合い2式 $\to$ 誘導の適用 & つり合い2式 $\to$ 運動方程式2式 $\to$ 解く \\
+\midrule
+$\omega$の出所 & 与えられたヒント & $\ddot r = -(2k/m)r$ の係数 \\
+$v_\mathrm{G}$の出所 & 外力の和の考察 & 2式の和（ラプラスでは $W_\mathrm{A}+W_\mathrm{B}=V/p$）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+誘導があれば想定解法の手数は少ない。誘導を隠したとき，想定解法は手が止まるが微分方程式は
+止まらない。この設問で問われているのは「誘導を読み取る力」であって「解く力」ではない，
+ということが解法を並べるとはっきりする。
+
+\section*{検算}
+
+本稿のすべての結果は \texttt{scripts/verify.py} の \texttt{assert} で固定してある。
+想定解法での検算に加えて，
+\begin{itemize}\itemsep2pt
+  \item 誘導を使わない連立微分方程式を \texttt{sympy.dsolve} にそのまま渡した解，
+  \item ラプラス変換で$p$の連立1次方程式を解き \texttt{inverse\_laplace\_transform} で戻した解
+\end{itemize}
+がいずれも上と一致すること，および\eqref{eq:P}\eqref{eq:E}の$t$微分が$0$であること
+（＝保存則が時刻の情報を持たないこと）を確認している。
+
+\end{document}

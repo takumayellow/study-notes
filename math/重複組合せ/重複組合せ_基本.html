@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重複組合せ H と「○と仕切り」</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="page">
+
+<h1>重複組合せ <span class="f"><sub>n</sub>H<sub>r</sub></span> と「○と仕切り」<br>
+— 青チャート数A 重要例題35 (3) まで一気に —</h1>
+<p class="lead">読み終わると、(1)(2)(3) が全部「同じ道具」で解けます。○と仕切りの図から <span class="f"><sub>n</sub>H<sub>r</sub> = <sub>n+r−1</sub>C<sub>r</sub></span> がどう出てくるかまで通します。</p>
+
+<h2>0. 何を数えている問題なのか</h2>
+
+<p>お店に <b>柿・みかん・りんご</b> が山ほどある。ここから <b>5個</b> 買う。買い方は何通り？</p>
+
+<p>大事な前提が2つあります。</p>
+<ul>
+  <li><strong>買う順番はどうでもいい</strong>。「柿→みかん」と「みかん→柿」は同じ買い方。</li>
+  <li>同じ種類を何個買ってもいい（りんご5個も OK、柿0個も OK）。</li>
+</ul>
+
+<p>ということは、決まればいい情報は次の <b>3つの数だけ</b>です。</p>
+
+<div class="center f">（柿の個数, みかんの個数, りんごの個数）</div>
+
+<p>例：(1, 2, 2)、(0, 0, 5)、(3, 1, 1) … つまり数えたいのは</p>
+
+<div class="center f">柿 + みかん + りんご = 5 　（どれも 0 以上の整数）</div>
+
+<p>を満たす組の個数です。全部書き出せば数えられますが、種類や個数が増えた瞬間に破綻します。だから<strong>数える仕組み</strong>が要る、というのがこの単元の動機です。</p>
+
+<div class="box warn">
+  <p class="t">「じゃあ 3<sup>5</sup> = 243 じゃないの？」の落とし穴</p>
+  <p style="margin:0">3<sup>5</sup> は「<b>1個目・2個目…5個目と番号のついた5個</b>それぞれに種類を割り当てる」数（＝重複順列）。今回は買う順番を区別しないので数えすぎです。</p>
+  <p style="margin:8px 0 0">「じゃあ 5! で割れば？」もダメ。<b>同じ種類が何個あるかで割るべき数が変わる</b>から（(1,2,2) と (5,0,0) では重複の度合いが違う）。<strong>一律に割れないので、割り算ではない別の数え方が必要</strong>。それが○と仕切りです。</p>
+</div>
+
+<h2>1. アイディア：先に ○ を 5 個並べてしまう</h2>
+
+<p>「柿が0個のとき、1個のとき…」と場合分けすると枝が爆発します。そこで発想を変えます。</p>
+
+<div class="box key">
+  <p class="t">考え方の核</p>
+  <p style="margin:0"><strong>買う総数が5個と決まっている</strong>のだから、先に「5個」の方を固定してしまう。そのうえで<strong>どこで区切るか</strong>だけを数える。</p>
+</div>
+
+<p>まず、種類の情報を持たないただの ○ を5個並べます。</p>
+
+<div class="diagram"><div class="row">
+  <span class="m"></span><span class="m"></span><span class="m"></span><span class="m"></span><span class="m"></span>
+</div></div>
+
+<p>次に、この列を <b>3つの区画</b>に切ります。3区画に切るのに必要な仕切り <span style="color:var(--red);font-weight:bold">│</span> は <b>2本</b>。そして<strong>左から順に「柿の区画・みかんの区画・りんごの区画」と決め打ち</strong>しておきます。</p>
+
+<div class="diagram">
+  <div class="row">
+    <span class="m k"></span><span class="bar"></span><span class="m mk"></span><span class="m mk"></span><span class="bar"></span><span class="m r"></span><span class="m r"></span>
+    <span class="arrow">→</span><span class="cap">柿 <b>1</b>／みかん <b>2</b>／りんご <b>2</b></span>
+  </div>
+  <div class="row">
+    <span class="bar"></span><span class="m mk"></span><span class="m mk"></span><span class="m mk"></span><span class="bar"></span><span class="m r"></span><span class="m r"></span>
+    <span class="arrow">→</span><span class="cap">柿 <b>0</b>／みかん <b>3</b>／りんご <b>2</b>　<span class="small">（端に置けば0個）</span></span>
+  </div>
+  <div class="row">
+    <span class="bar"></span><span class="bar"></span><span class="m r"></span><span class="m r"></span><span class="m r"></span><span class="m r"></span><span class="m r"></span>
+    <span class="arrow">→</span><span class="cap">柿 <b>0</b>／みかん <b>0</b>／りんご <b>5</b>　<span class="small">（仕切りは連続してよい）</span></span>
+  </div>
+</div>
+
+<p>区画の順番を固定しているので、<strong>買い方 ↔ ○と仕切りの並べ方 がちょうど1対1で対応</strong>します。どんな買い方も並べ方1つに化けるし、どんな並べ方からも買い方が1つ読み取れる。だから<b>並べ方を数えれば買い方を数えたことになる</b>。</p>
+
+<p class="small">※「0個を許すか」で、仕切りを端に置いたり2本連続で置いたりしてよいかが変わります。今回は0個OKなので置き放題。</p>
+
+<h2>2. 数える</h2>
+
+<p>並べる場所は ○5個 + │2本 = <b>7個</b>。この7か所のうち<strong>仕切りを置く2か所を選べば、並びは完全に決まります</strong>（残りは自動的に全部○）。</p>
+
+<div class="center f">
+  <sub>7</sub>C<sub>2</sub> = (7·6)/2 = <b>21 通り</b>
+</div>
+
+<p>逆に「○を置く5か所を選ぶ」と考えても <span class="f"><sub>7</sub>C<sub>5</sub></span> = 21 で同じ。選ぶ側と選ばれない側は裏表なので、どちらで数えても構いません。</p>
+
+<h2>3. 一般化 ＝ <span class="f"><sub>n</sub>H<sub>r</sub></span></h2>
+
+<p>n 種類から重複を許して r 個取る場合。上と全く同じことをします。</p>
+
+<table>
+  <tr><th>○ の個数</th><td><b>r</b> 個（取る総数）</td></tr>
+  <tr><th>│ の本数</th><td><b>n − 1</b> 本（n 区画を作るのに仕切りは n−1 本。3区画なら2本）</td></tr>
+  <tr><th>場所の総数</th><td><b>n + r − 1</b> 個</td></tr>
+</table>
+
+<div class="center f" style="font-size:1.3em">
+  <sub>n</sub>H<sub>r</sub> = <sub>n+r−1</sub>C<sub>n−1</sub> = <sub>n+r−1</sub>C<sub>r</sub>
+</div>
+
+<div class="box key">
+  <p class="t">式の意味</p>
+  <p style="margin:0"><strong>○ は「取る個数 r」、仕切りは「種類数 − 1」</strong>。だから場所が <span class="f">n+r−1</span> 個で、そこから <span class="f">r</span> 個（または <span class="f">n−1</span> 個）を選ぶ。<span class="f"><sub>n</sub>H<sub>r</sub> = <sub>n+r−1</sub>C<sub>r</sub></span> はすらすら書けるようにしておいて、意味が飛んだらこの図に戻れば復元できます。検算は <span class="f"><sub>3</sub>H<sub>5</sub> = <sub>7</sub>C<sub>2</sub> = 21</span>。</p>
+</div>
+
+<h2>4. 同じものの「3つの顔」</h2>
+
+<p>ここが分かると例題が全部解けます。次の A・B・C は<strong>見た目が違うだけで完全に同じ問題</strong>です。</p>
+
+<table>
+  <tr><th>A</th><td>n 種類から<b>重複を許して r 個</b>選ぶ</td></tr>
+  <tr><th>B</th><td><span class="f">x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub> = r</span> を満たす<b>0以上の整数解</b>の個数</td></tr>
+  <tr><th>C</th><td><span class="f">a<sub>1</sub> ≤ a<sub>2</sub> ≤ … ≤ a<sub>r</sub></span> という<b>≦ が並んだ列</b>の個数（値が n 種類）</td></tr>
+</table>
+
+<p>どれも答えは <span class="f"><sub>n</sub>H<sub>r</sub></span>。理由は次のとおり。</p>
+<ul>
+  <li><b>A ⇔ B</b>：「各種類を何個取ったか」が <span class="f">x<sub>i</sub></span>。合計が r。</li>
+  <li><b>A ⇔ C</b>：選んだものを<b>小さい順に並べれば並べ方は1通りに決まる</b>。逆に ≦ の列からは「どの値を何個使ったか」が読める。<strong>「≦ がずらっと並んだ条件」を見たら H を疑う</strong>。</li>
+</ul>
+
+<h2>5. 重要例題35 を解く</h2>
+
+<p class="small">1, 2, …, 8 から異なる5個を選び小さい順に <span class="f">a<sub>1</sub>, …, a<sub>5</sub></span> とする、という設定の問題。</p>
+
+<h3>(1) <span class="f">0 &lt; a<sub>1</sub> &lt; a<sub>2</sub> &lt; a<sub>3</sub> &lt; a<sub>4</sub> &lt; a<sub>5</sub> &lt; 9</span></h3>
+<p>全部 <b>&lt;</b>（イコールなし）なので値は全部バラバラ。1〜8 から5個選べば、小さい順に並べる方法は1通りしかないので、選んだ瞬間に組が1つ決まります。</p>
+<div class="center f"><sub>8</sub>C<sub>5</sub> = <span class="ans">56 個</span></div>
+
+<h3>(2) <span class="f">0 ≤ a<sub>1</sub> ≤ a<sub>2</sub> ≤ a<sub>3</sub> ≤ a<sub>4</sub> ≤ a<sub>5</sub> ≤ 3</span></h3>
+<p><b>≦</b> なので同じ値が並んでよい。これは <b>4-C</b> の形そのもの：使える値は <b>0, 1, 2, 3 の4種類</b>、そこから<b>重複を許して5個</b>選び、小さい順に並べれば組が1つ決まる。</p>
+<div class="center f"><sub>4</sub>H<sub>5</sub> = <sub>4+5−1</sub>C<sub>5</sub> = <sub>8</sub>C<sub>5</sub> = <span class="ans">56 個</span></div>
+<p class="small">○5個（＝ a を5つ選ぶ）と仕切り3本（＝ 4種類を区切る）で場所8個、と考えても同じです。</p>
+
+<h3>(3) <span class="f">a<sub>1</sub> + a<sub>2</sub> + a<sub>3</sub> + a<sub>4</sub> + a<sub>5</sub> ≤ 3</span>（各 <span class="f">a<sub>i</sub> ≥ 0</span> の整数）</h3>
+
+<p>邪魔なのは <b>= ではなく ≤</b> であること。<span class="f"><sub>n</sub>H<sub>r</sub></span> は「ちょうど r 個」の道具なので、<strong>≤ を = に直します</strong>。</p>
+
+<div class="box key">
+  <p class="t">定番テク：あまり箱を1つ足す</p>
+  <p style="margin:0"><span class="f">b = 3 − (a<sub>1</sub>+a<sub>2</sub>+a<sub>3</sub>+a<sub>4</sub>+a<sub>5</sub>)</span> とおくと、「合計が3以下」は「<span class="f">b ≥ 0</span>」と全く同じ条件。すると</p>
+  <div class="center f" style="margin:10px 0 0">a<sub>1</sub>+a<sub>2</sub>+a<sub>3</sub>+a<sub>4</sub>+a<sub>5</sub>+b = 3　（6つとも 0 以上）</div>
+</div>
+
+<p>これは <b>4-B</b> の形。つまり <b>6種類</b>（5つの a と、あまり箱 b）に <b>○を3個</b>配る問題です。</p>
+
+<div class="diagram">
+  <div class="row">
+    <span class="reg"><span class="slot"><span class="m"></span></span><span class="lab">a<sub>1</sub>=1</span></span>
+    <span class="bar"></span>
+    <span class="reg"><span class="slot"></span><span class="lab">a<sub>2</sub>=0</span></span>
+    <span class="bar"></span>
+    <span class="reg"><span class="slot"><span class="m"></span></span><span class="lab">a<sub>3</sub>=1</span></span>
+    <span class="bar"></span>
+    <span class="reg"><span class="slot"></span><span class="lab">a<sub>4</sub>=0</span></span>
+    <span class="bar"></span>
+    <span class="reg"><span class="slot"></span><span class="lab">a<sub>5</sub>=0</span></span>
+    <span class="bar"></span>
+    <span class="reg"><span class="slot"><span class="m"></span></span><span class="lab">b=1</span></span>
+  </div>
+  <p class="cap" style="margin:2px 0 0">○3個 と 仕切り5本（＝6区画）。この並びは
+  <span class="f">a<sub>1</sub>+a<sub>2</sub>+a<sub>3</sub>+a<sub>4</sub>+a<sub>5</sub> = 2</span>
+  で、余った1個をあまり箱 b が引き取っている。</p>
+</div>
+
+<div class="center f" style="font-size:1.15em">
+  <sub>6</sub>H<sub>3</sub> = <sub>6+3−1</sub>C<sub>3</sub> = <sub>8</sub>C<sub>3</sub> = <span class="ans">56 個</span>
+</div>
+
+<p><b>b は「使わなかった分の捨て場」</b>です。3個配りきる必要はない、余った分は b が引き取る、と考えれば「≤」が「=」になる。この一手で場合分けが消えます。</p>
+
+<h3>(3) の別解：合計で場合分けする</h3>
+<p>素直に「合計 = k」で分けても解けます（合計が 0, 1, 2, 3 のどれか）。合計が k なら、<b>5種類</b>（<span class="f">a<sub>1</sub>〜a<sub>5</sub></span>）に <b>○を k 個</b>配る問題なので <span class="f"><sub>5</sub>H<sub>k</sub></span>。</p>
+<div class="center f">
+  <sub>5</sub>H<sub>0</sub> + <sub>5</sub>H<sub>1</sub> + <sub>5</sub>H<sub>2</sub> + <sub>5</sub>H<sub>3</sub>
+  = <sub>4</sub>C<sub>0</sub> + <sub>5</sub>C<sub>1</sub> + <sub>6</sub>C<sub>2</sub> + <sub>7</sub>C<sub>3</sub>
+  = 1 + 5 + 15 + 35 = <span class="ans">56 個</span>
+</div>
+<p class="small">考え方は自然ですが計算が4回。あまり箱なら1回で終わります。どちらでも正解なので、まず別解で理解して、慣れたらあまり箱に乗り換えるのがおすすめ。</p>
+
+<div class="box">
+  <p class="t">オチ：(1)(2)(3) は全部 56</p>
+  <p style="margin:0">見た目が全然違う3問なのに答えが揃うのは偶然ではなく、<strong>どれも「8個の場所から選ぶ」形に化ける</strong>から
+  （<span class="f"><sub>8</sub>C<sub>5</sub></span> と <span class="f"><sub>8</sub>C<sub>3</sub></span> は選ぶ／選ばないの裏表で同じ値）。この例題が有名なのはここが気持ちいいからです。</p>
+</div>
+
+<h2>6. おまけ：≦ を &lt; に直す（ずらし）</h2>
+
+<p>(2) には別ルートもあります。<span class="f">b<sub>i</sub> = a<sub>i</sub> + i</span> とおく（1番目に +1、2番目に +2、…）と、等号でくっついていた値も必ず差がついて</p>
+<div class="center f">0 &lt; b<sub>1</sub> &lt; b<sub>2</sub> &lt; b<sub>3</sub> &lt; b<sub>4</sub> &lt; b<sub>5</sub> &lt; 9</div>
+<p>となり、<b>(1) と完全に同じ問題</b>に化けます。だから <span class="f"><sub>8</sub>C<sub>5</sub></span> = 56。「重複を許す」を「ずらして重複を消す」に変換する手筋で、H を使わずに普通の C で終われます。</p>
+
+<h2>7. 練習（答え付き）</h2>
+
+<ol>
+  <li><p class="q">りんご・みかんの2種類から4個買う買い方は？</p>
+  <p><span class="f"><sub>2</sub>H<sub>4</sub> = <sub>5</sub>C<sub>4</sub></span> = <span class="ans">5 通り</span>　<span class="small">（りんごが 0,1,2,3,4 個の5通り。ちゃんと合う）</span></p></li>
+
+  <li><p class="q"><span class="f">x + y + z = 8</span> の 0 以上の整数解は？</p>
+  <p><span class="f"><sub>3</sub>H<sub>8</sub> = <sub>10</sub>C<sub>2</sub></span> = <span class="ans">45 個</span>　<span class="small">（○8個・仕切り2本）</span></p></li>
+
+  <li><p class="q"><span class="f">x + y + z ≤ 8</span> の 0 以上の整数解は？</p>
+  <p>あまり箱 w を足して <span class="f">x+y+z+w = 8</span> →
+  <span class="f"><sub>4</sub>H<sub>8</sub> = <sub>11</sub>C<sub>3</sub></span> = <span class="ans">165 個</span></p></li>
+
+  <li><p class="q"><span class="f">x + y + z = 8</span> で <b>x, y, z ≥ 1</b> のときは？</p>
+  <p><span class="f"><sub>n</sub>H<sub>r</sub></span> は「0 以上」の道具なので、<b>0 以上になるように文字を置き換えて条件を消します</b>。<br>
+  <span class="f">x′ = x − 1, y′ = y − 1, z′ = z − 1</span>（すべて <span class="f">≥ 0</span>）とおいて代入すると</p>
+  <div class="center f">(x′+1) + (y′+1) + (z′+1) = 8　⟺　x′ + y′ + z′ = 5</div>
+  <p><span class="f"><sub>3</sub>H<sub>5</sub> = <sub>7</sub>C<sub>2</sub></span> = <span class="ans">21 通り</span>
+  <span class="small">（図で言えば「先に1個ずつ配ってしまい、残り5個を自由に配る」。式の置き換えは、この先渡しを文字でやっているだけ）</span></p></li>
+
+  <li><p class="q">同じ飴10個を A, B, C, D の4人に配る（0個の人がいてもよい）</p>
+  <p><span class="f"><sub>4</sub>H<sub>10</sub> = <sub>13</sub>C<sub>3</sub></span> = <span class="ans">286 通り</span></p></li>
+</ol>
+
+<hr>
+
+<h2>まとめカード</h2>
+<ul>
+  <li>順番が関係なく「<b>何個ずつ</b>」だけが問題 → <b>H</b>（＝○と仕切り）</li>
+  <li><b>○ ＝ 取る個数 r</b>、<b>仕切り ＝ 種類数 − 1</b>　→　<span class="f"><sub>n</sub>H<sub>r</sub> = <sub>n+r−1</sub>C<sub>r</sub> = <sub>n+r−1</sub>C<sub>n−1</sub></span></li>
+  <li>「<b>≤</b>」が出たら<b>あまり箱</b>を1つ足して「=」にする</li>
+  <li>「<b>1個以上</b>」が出たら <span class="f">x′ = x − 1</span> と<b>置き換えて</b>0以上に落とす（＝先に1個ずつ配る）</li>
+  <li>「<b>a<sub>1</sub> ≤ a<sub>2</sub> ≤ …</b>」の単調列は H そのもの。<b>&lt;</b> なら普通の C</li>
+  <li>迷ったら <span class="f"><sub>3</sub>H<sub>5</sub></span>（柿・みかん・りんごを5個）の <b>○│○○│○○</b> を書いて確かめる</li>
+</ul>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重複組合せ 入試編 — ○と仕切りは大学入試でこう出る</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .src{font-size:12px; color:var(--sub); margin-top:4px;}
+  .pat{border-left:4px solid var(--red); padding:2px 0 2px 12px; margin:22px 0 8px; font-weight:bold; font-size:16px;}
+  .flow li{margin:10px 0;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>重複組合せ 入試編<br>— ○と仕切りは大学入試でこう出る —</h1>
+<p class="lead">基本編（○と仕切り／<span class="f"><sub>n</sub>H<sub>r</sub></span>）の続き。入試の問題文に「重複組合せを使え」とは書いてありません。<strong>問題文のどこを見て H だと判断するか</strong>を身につけるのがこの資料の目的です。</p>
+
+<h2>0. 入試が本当に問うているもの</h2>
+
+<p>まず土台。<strong>「n種類のものから重複を許して r 個取る」と読めたら即 <span class="f"><sub>n</sub>H<sub>r</sub></span>、そのまま <span class="f"><sub>n+r−1</sub>C<sub>r</sub></span> に直して機械的に計算しきる</strong>——ここで手が止まらないことが第一条件です。当てはめて終わる小問は普通に出るので、確実に取ります。</p>
+
+<div class="box warn">
+  <p class="t">そのまま当てはめてよいのは「0個でもよい」ときだけ</p>
+  <p style="margin:0 0 6px"><span class="f"><sub>n</sub>H<sub>r</sub></span> が数えているのは <span class="f">x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub> = r</span> の<b>0以上</b>の整数解です。○と仕切りの図でいえば、<b>仕切りが隣り合ってもよい＝空の区画があってもよい</b>という前提が入っています。</p>
+  <p style="margin:0">なので<strong>「どの箱にも1個以上」「2個以上」のように下限がついている問題は、そのままでは当てはめられません</strong>。この場合は <span class="f">x′ = x − 1</span> のように<b>置き換えて「0以上」の形に直してから</b> H を使います（→ 型B）。上限つき（「4個以下」）も直接は扱えません（→ 型D）。<b>「0個でもよいか」を確認してから公式に入る</b>——これが事故を防ぐ唯一の手順です。</p>
+</div>
+
+<p>その上で差がつくのが次の2点。</p>
+<ul>
+  <li><strong>配るものに区別があるか／受け皿（箱・人・種類）に区別があるか</strong>を自分で整理できるか</li>
+  <li>区別が無いときに、<strong>「じゃあ人数で割ればいい」が通用しない</strong>ことを分かっているか</li>
+</ul>
+<p>これがそのまま1問になったのが、次の東大の問題です。</p>
+
+<h2>1. 東京大学 1996年 後期 理科 第1問</h2>
+
+<div class="box">
+  <p class="t">問題</p>
+  <p style="margin:0"><span class="f">n</span> を正の整数とし，<span class="f">n</span> 個のボールを3つの箱に分けて入れる問題を考える。ただし，1個のボールも入らない箱があってもよいものとする。次の4つの場合について，それぞれ相異なる入れ方の総数を求めよ。</p>
+  <ol style="margin:8px 0 0">
+    <li>1 から <span class="f">n</span> まで異なる番号のついた <span class="f">n</span> 個のボールを，A, B, C と区別された3つの箱に入れる場合</li>
+    <li><b>互いに区別のつかない</b> <span class="f">n</span> 個のボールを，A, B, C と区別された3つの箱に入れる場合</li>
+    <li>1 から <span class="f">n</span> まで異なる番号のついた <span class="f">n</span> 個のボールを，<b>区別のつかない</b>3つの箱に入れる場合</li>
+    <li><span class="f">n</span> が6の倍数 <span class="f">6m</span> であるとき，互いに区別のつかない <span class="f">n</span> 個のボールを，区別のつかない3つの箱に入れる場合</li>
+  </ol>
+  <p class="src">出典：東京大学 1996年 後期日程 理科 数学 第1問。「写像12相」を背景に持つ有名問題として知られています。</p>
+</div>
+
+<p>見てのとおり、<strong>ボールの区別あり／なし × 箱の区別あり／なし の4通りを一気に問う</strong>構成です。H が効くのは (2) だけ。ここを見抜くのが本題。</p>
+
+<h3>(1) ボール区別あり・箱区別あり</h3>
+<p>ボール1個ずつが独立に「A・B・C のどれに入るか」を選ぶ。<b>ボールに番号がある＝1個ずつ別人格</b>なので、順番に選ばせてよい。</p>
+<div class="center f"><span class="ans">3<sup>n</sup> 通り</span></div>
+
+<h3>(2) ボール区別なし・箱区別あり　←ここが重複組合せ</h3>
+<p>ボールが同じなので、決まればいい情報は<strong>「A に何個, B に何個, C に何個」だけ</strong>。それを <span class="f">x, y, z</span> とおけば</p>
+<div class="center f">x + y + z = n　（<span class="f">x, y, z ≥ 0</span> の整数）</div>
+<p>これは基本編の「柿・みかん・りんご」と全く同じ。○を <span class="f">n</span> 個、仕切りを2本並べればよいので</p>
+<div class="center f"><sub>3</sub>H<sub>n</sub> = <sub>n+2</sub>C<sub>2</sub> = <span class="ans">(n+1)(n+2)/2 通り</span></div>
+
+<h3>(3) ボール区別あり・箱区別なし</h3>
+
+<p>ここが本番です。(1) で <span class="f">3<sup>n</sup></span> 通りと数えた。あとは<strong>箱の名前（A・B・C）を消すだけ</strong>——なので「並べ替えの分 <span class="f">3! = 6</span> で割ればいい」と思いたくなります。<b>これが罠。</b></p>
+
+<div class="box warn">
+  <p class="t">なぜ 3! で割れないのか（<span class="f">n = 2</span> で確かめる）</p>
+  <p>ボール①②、箱 A・B・C。(1) の数え方だと <span class="f">3<sup>2</sup> = 9</span> 通り。<span class="f">(①の箱, ②の箱)</span> の形で全部書き出すと:</p>
+  <table>
+    <tr><th>名前ありの9通り</th><th>名前を消すと</th><th>何通りが1つに潰れたか</th></tr>
+    <tr><td><span class="f">(A,A) (B,B) (C,C)</span></td><td>「①②が同じ箱」</td><td><span class="f">3 → 1</span></td></tr>
+    <tr><td><span class="f">(A,B) (B,A) (A,C) (C,A) (B,C) (C,B)</span></td><td>「①と②は別の箱」</td><td><span class="f">6 → 1</span></td></tr>
+  </table>
+  <p style="margin:8px 0 0"><strong>潰れ方が 3 と 6 で違う</strong>。だから一律には割れません。実際 <span class="f">9 ÷ 6 = 1.5</span> で整数にすらならない。正解は <span class="f">1 + 1 = 2 通り</span>。</p>
+  <p class="small" style="margin:6px 0 0">違いの正体は<b>空箱</b>。①②を1箱にまとめた形は「使っていない箱が2つ」あり、その2つを入れ替えても見た目が変わらないので、6通りではなく3通りしか生まれません。</p>
+</div>
+
+<p>そこで<strong>「実際に使った箱の個数」で先に場合分け</strong>し、それぞれ別の数で割ります。使った箱が <span class="f">k</span> 個の分け方は、名前を付ける方法が「3つの箱から <span class="f">k</span> 個を選んで並べる」通りだけあるので、割る数は <span class="f">k = 1 → 3</span>、<span class="f">k = 2 → 3·2 = 6</span>、<span class="f">k = 3 → 3·2·1 = 6</span>。</p>
+
+<table>
+  <tr><th>使った箱</th><th>名前あり（<span class="f">3<sup>n</sup></span> の内訳）</th><th>割る数</th><th>名前なし</th></tr>
+  <tr><td>1箱だけ</td><td><span class="f">3</span></td><td><span class="f">3</span></td><td><span class="f">1</span></td></tr>
+  <tr><td>ちょうど2箱</td><td><span class="f">3(2<sup>n</sup> − 2)</span></td><td><span class="f">3·2 = 6</span></td><td><span class="f">2<sup>n−1</sup> − 1</span></td></tr>
+  <tr><td>3箱すべて</td><td><span class="f">3<sup>n</sup> − 3·2<sup>n</sup> + 3</span></td><td><span class="f">3! = 6</span></td><td><span class="f">(3<sup>n</sup> − 3·2<sup>n</sup> + 3)/6</span></td></tr>
+</table>
+<p class="small">
+「1箱だけ」＝ 全部を1つの箱へ。どの箱かで <span class="f">3</span> 通り。<br>
+「ちょうど2箱」＝ 使う2箱を選び（<span class="f"><sub>3</sub>C<sub>2</sub> = 3</span>）、その2箱に全部入れる <span class="f">2<sup>n</sup></span> 通りから片方が空の2通りを引いて <span class="f">3(2<sup>n</sup> − 2)</span>。<br>
+「3箱すべて」＝ 全体 <span class="f">3<sup>n</sup></span> から上の2つを引いた残り。式にすると <span class="f">3<sup>n</sup> − 3 − 3(2<sup>n</sup> − 2) = 3<sup>n</sup> − 3·2<sup>n</sup> + 3</span>。</p>
+
+<div class="box">
+  <p class="t">「3箱すべて使う」を直接数えるなら（引き算のしかた）</p>
+  <p>「どの箱も空でない」を正面から数えるのは難しいので、<b>空の箱ができてしまう場合を引きます</b>。</p>
+  <ul style="margin:4px 0">
+    <li>全部の入れ方：<span class="f">3<sup>n</sup></span></li>
+    <li><b>A を空にする</b>入れ方は、全ボールを B・C の2箱に入れる <span class="f">2<sup>n</sup></span> 通り。空にする箱の選び方が3通りなので <span class="f">3 · 2<sup>n</sup></span> を引く</li>
+    <li>ところが「A も B も空」（＝全部 C に入れる）のような入れ方は、<b>A を空にした分と B を空にした分で2回引かれている</b>。そういう入れ方は3通り（全部 A / 全部 B / 全部 C）なので、1回分の <span class="f">3</span> を足し戻す</li>
+  </ul>
+  <p style="margin:0"><span class="f">3<sup>n</sup> − 3·2<sup>n</sup> + 3</span>。<b>引きすぎたら足し戻す</b>——後で出てくる型Dと同じ手つきです。</p>
+  <p class="small" style="margin:6px 0 0">確かめ：<span class="f">n = 3</span> なら <span class="f">27 − 24 + 3 = 6</span>。3個のボールを3箱に1個ずつ入れる並べ方 <span class="f">3! = 6</span> と一致。</p>
+</div>
+
+<p>足すと</p>
+<div class="center f">
+  1 + (2<sup>n−1</sup> − 1) + (3<sup>n</sup> − 3·2<sup>n</sup> + 3)/6 = <span class="ans">(3<sup>n−1</sup> + 1)/2 通り</span>
+</div>
+<p class="small">最初の 1 と <span class="f">−1</span> が消えて <span class="f">2<sup>n−1</sup></span>、後ろの分数の <span class="f">−3·2<sup>n</sup>/6 = −2<sup>n−1</sup></span> とちょうど打ち消し合うので、<span class="f">3<sup>n</sup>/6 + 3/6 = (3<sup>n−1</sup> + 1)/2</span> だけが残ります。</p>
+
+<div class="box">
+  <p class="t">具体例：<span class="f">n = 3</span> で全部書き出して確かめる</p>
+  <p>名前ありは <span class="f">3<sup>3</sup> = 27</span> 通り。内訳は</p>
+  <ul style="margin:4px 0">
+    <li>1箱だけ：<span class="f">3</span> 通り（①②③を A / B / C のどれかへ）</li>
+    <li>ちょうど2箱：<span class="f">3(2<sup>3</sup> − 2) = 3 × 6 = 18</span> 通り</li>
+    <li>3箱すべて：<span class="f">27 − 3 − 18 = 6</span> 通り（①②③を A・B・C に1個ずつ、その並べ方 <span class="f">3! = 6</span>）</li>
+  </ul>
+  <p>名前を消すと <span class="f">3/3 + 18/6 + 6/6 = 1 + 3 + 1 = 5 通り</span>。実際に書き出しても</p>
+  <p class="center f">{①②③}／{①②}{③}／{①③}{②}／{②③}{①}／{①}{②}{③}</p>
+  <p style="margin:0">の5通りで一致。公式も <span class="f">(3<sup>2</sup> + 1)/2 = 5</span>。<br>
+  <span class="small">仮に <span class="f">27 ÷ 6 = 4.5</span> としていたら当然合いません。</span></p>
+</div>
+
+<h3>(4) ボール区別なし・箱区別なし（<span class="f">n = 6m</span>）</h3>
+
+<p>今度は (2) の <span class="f">(x, y, z)</span>（＝ A・B・C に何個ずつ）から<strong>並び順の情報を消す</strong>。つまり <span class="f">(5,1,0)</span> と <span class="f">(0,5,1)</span> を同じ「5個・1個・0個の分け方」とみなします。ここでも一律に <span class="f">3!</span> では割れません。<b>同じ数が混じっていると、並べ替えても別物にならない</b>からです。</p>
+
+<div class="box warn">
+  <p class="t">潰れ方は3種類しかない</p>
+  <table>
+    <tr><th>タイプ</th><th>例（<span class="f">n = 6</span>）</th><th>並べ替えて何通りできるか</th></tr>
+    <tr><td>3つとも異なる</td><td><span class="f">(5, 1, 0)</span></td><td><span class="f">3! = 6</span> 通り</td></tr>
+    <tr><td>2つだけ同じ</td><td><span class="f">(1, 1, 4)</span></td><td><span class="f">3</span> 通り（どこに 4 を置くか）</td></tr>
+    <tr><td>3つとも同じ</td><td><span class="f">(2, 2, 2)</span></td><td><span class="f">1</span> 通り</td></tr>
+  </table>
+</div>
+
+<p><span class="f">n = 6m</span> という条件は、<b>3等分 <span class="f">(2m, 2m, 2m)</span> がちょうど1個だけ存在する</b>ことを保証するための設定です。各タイプの個数を数えます。</p>
+
+<ul>
+  <li><b>3つとも同じ</b>：<span class="f">x = y = z = 2m</span> の <span class="f">1</span> 個。</li>
+  <li><b>2つだけ同じ</b>：<span class="f">(a, a, b)</span> とおくと <span class="f">2a + b = 6m</span>、<span class="f">b ≥ 0</span> より <span class="f">a = 0, 1, …, 3m</span> の <span class="f">3m + 1</span> 個。ただし <span class="f">a = 2m</span> は <span class="f">(2m, 2m, 2m)</span> になってしまうので除いて <span class="f">3m</span> 個。</li>
+  <li><b>3つとも異なる</b>：直接数えず、<b>全体から引いて割る</b>。(2) より名前ありの総数は <span class="f"><sub>6m+2</sub>C<sub>2</sub> = (6m+1)(6m+2)/2 = 18m<sup>2</sup> + 9m + 1</span>。ここから「3つとも同じ」の <span class="f">1</span> 通りと「2つだけ同じ」の <span class="f">3 × 3m = 9m</span> 通りを引くと <span class="f">18m<sup>2</sup></span>。これは全部が6通りずつ現れているので <span class="f">18m<sup>2</sup> ÷ 6 = 3m<sup>2</sup></span> 個。</li>
+</ul>
+
+<div class="center f">1 + 3m + 3m<sup>2</sup> = <span class="ans">3m<sup>2</sup> + 3m + 1 通り</span></div>
+
+<div class="box">
+  <p class="t">具体例：<span class="f">m = 1</span>（<span class="f">n = 6</span>）で答え合わせ</p>
+  <p>名前ありは <span class="f"><sub>3</sub>H<sub>6</sub> = <sub>8</sub>C<sub>2</sub> = 28</span> 通り。名前なしの7通りを全部書き出すと:</p>
+  <table>
+    <tr><th>名前なしの分け方</th><th>タイプ</th><th>名前ありでの通り数</th></tr>
+    <tr><td><span class="f">6, 0, 0</span></td><td>2つ同じ（<span class="f">a=0</span>）</td><td><span class="f">3</span></td></tr>
+    <tr><td><span class="f">5, 1, 0</span></td><td>3つとも異なる</td><td><span class="f">6</span></td></tr>
+    <tr><td><span class="f">4, 2, 0</span></td><td>3つとも異なる</td><td><span class="f">6</span></td></tr>
+    <tr><td><span class="f">4, 1, 1</span></td><td>2つ同じ（<span class="f">a=1</span>）</td><td><span class="f">3</span></td></tr>
+    <tr><td><span class="f">3, 3, 0</span></td><td>2つ同じ（<span class="f">a=3</span>）</td><td><span class="f">3</span></td></tr>
+    <tr><td><span class="f">3, 2, 1</span></td><td>3つとも異なる</td><td><span class="f">6</span></td></tr>
+    <tr><td><span class="f">2, 2, 2</span></td><td>3つとも同じ</td><td><span class="f">1</span></td></tr>
+  </table>
+  <p style="margin:8px 0 0">右の列の合計は <span class="f">3+6+6+3+3+6+1 = 28</span> で (2) と一致。タイプ別の個数も <b>3つとも同じ 1個</b>／<b>2つ同じ <span class="f">3m = 3</span> 個</b>（<span class="f">a = 0, 1, 3</span>）／<b>3つとも異なる <span class="f">3m<sup>2</sup> = 3</span> 個</b> で、式のとおり。合計 <span class="f">1 + 3m + 3m<sup>2</sup> = 1 + 3 + 3 = 7</span> 通り。</p>
+  <p class="small" style="margin:6px 0 0">ここでも <span class="f">28 ÷ 6</span> は整数になりません。<b>割る前に、潰れ方が違うものを分けておく</b>——(3) と全く同じ作法です。</p>
+</div>
+
+<div class="box key">
+  <p class="t">この1問の教訓</p>
+  <p style="margin:0">(2) 単体なら教科書レベル。難しいのは <b>(3)(4)</b> ＝ <strong>「区別が無いものを、割り算で処理しようとすると失敗する」</strong>という一点。<b>使った箱の個数／同じ数の個数で場合分けしてから割る</b>のが正しい作法です。東大がこの単元を出すときは、たいていこの「区別の整理」を問うてきます。</p>
+</div>
+
+<h2>2. 東京大学 2023年 文科第3問・理科第2問</h2>
+
+<p>もう1問、玉の並べ方の確率として出題されたものを見ます。<b>(1) が下限つきの○と仕切りそのもの</b>です。</p>
+
+<div class="box">
+  <p class="t">問題</p>
+  <p style="margin:0">黒玉3個，赤玉4個，白玉5個が入っている袋から玉を1個ずつ取り出し，取り出した玉を順に横一列に12個すべて並べる。ただし，袋から個々の玉が取り出される確率は等しいものとする。</p>
+  <ol style="margin:8px 0 0">
+    <li>どの赤玉も隣り合わない確率 <span class="f">p</span> を求めよ。</li>
+    <li>どの赤玉も隣り合わないとき，どの黒玉も隣り合わない条件付き確率 <span class="f">q</span> を求めよ。</li>
+  </ol>
+  <p class="src">出典：東京大学 2023年 前期日程 文科 第3問／理科 第2問（文理共通問題）。</p>
+</div>
+
+<h3>(1)　「隣り合わない」は下限つきの仕切り</h3>
+<p>同じ色の玉は並びとしては区別できないので、色の並び方で考えます。全部で
+<span class="f">12! ÷ (3! 4! 5!) = 27720</span> 通り、どれも同じ確率で起こります。</p>
+
+<p>赤が隣り合わない並びを数えます。<strong>赤4個を先に並べてしまい、その間と両端に「他の玉が何個入るか」を配る</strong>と考えます。</p>
+<div class="center f">□ R □ R □ R □ R □</div>
+<p>赤と赤の間の3か所（<span class="f">x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub></span>）は<b>1個以上</b>入らないと赤がくっつく。両端（<span class="f">x<sub>0</sub>, x<sub>4</sub>）</span>は0個でよい。残り8個を配るので</p>
+<div class="center f">x<sub>0</sub> + x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub> = 8　（<span class="f">x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub> ≥ 1</span>，他は <span class="f">≥ 0</span>）</div>
+<p>下限を消すために <span class="f">x<sub>1</sub>′ = x<sub>1</sub> − 1, x<sub>2</sub>′ = x<sub>2</sub> − 1, x<sub>3</sub>′ = x<sub>3</sub> − 1</span> と置き換えると</p>
+<div class="center f">x<sub>0</sub> + x<sub>1</sub>′ + x<sub>2</sub>′ + x<sub>3</sub>′ + x<sub>4</sub> = 5　（5つとも <span class="f">≥ 0</span>）</div>
+<p>となり、5種類に○を5個配る形。よって <span class="f"><sub>5</sub>H<sub>5</sub> = <sub>9</sub>C<sub>4</sub> = 126</span> 通り（図で言えば「赤と赤の間に先に1個ずつ置いてしまう」）。</p>
+<p class="small">これは「黒3白5の8個を並べて、その9か所の隙間から4か所選んで赤を入れる」＝<span class="f"><sub>9</sub>C<sub>4</sub></span> と全く同じ数え方です。<strong>いわゆる隙間法は、下限つきの○と仕切りの言い換え</strong>。</p>
+
+<p>残る黒3・白5の並び方が <span class="f">8! ÷ (3! 5!) = 56</span> 通りなので</p>
+<div class="center f">p = (56 × 126) / 27720 = 7056/27720 = <span class="ans">14/55</span></div>
+
+<h3>(2)　条件付き確率</h3>
+
+<div class="box">
+  <p class="t">条件付き確率とは（数え上げの言葉でいうと「分母の取り替え」）</p>
+  <p style="margin:0 0 6px">ふつうの確率は「起こりうる全体」を分母にします。<b>条件付き確率</b>は、<strong>「A が起きたと分かっている」という前提で、分母を全体から A に取り替えた確率</strong>です。記号では <span class="f">P<sub>A</sub>(B) = P(A ∩ B) / P(A)</span> と書きます。</p>
+  <p style="margin:0 0 6px">サイコロを1回振って、<b>出た目が偶数だと分かっている</b>ときに 4 以上である確率を考えると分かりやすい。偶数は <span class="f">{2, 4, 6}</span> の 3 通り、そのうち 4 以上は <span class="f">{4, 6}</span> の 2 通りなので <span class="f">2/3</span>。全体の 6 通りは忘れて、<strong>3 通りの世界に引っ越して数え直している</strong>だけです。</p>
+  <p style="margin:0"><b>どれも同じ確率で起こる</b>ときは、確率の比がそのまま通り数の比になります。だから公式を使わなくても</p>
+  <div class="center f" style="margin:6px 0 0">条件付き確率 ＝ （条件を満たし，かつ知りたいことも満たす通り数）÷（条件を満たす通り数）</div>
+</div>
+
+<p>今回の問題では 27720 通りの並びがどれも同じ確率で起こるので、この<strong>通り数の比</strong>で処理できます。条件は「赤が隣り合わない」、その中で知りたいのは「黒も隣り合わない」。分母は (1) で数えた <span class="f">7056</span> 通りをそのまま使えます。</p>
+<div class="center f">q = （赤も黒も隣り合わない通り数）÷（赤が隣り合わない通り数 7056）</div>
+
+<p>ここで <b>(1) の数え方をもう一度見ます</b>。7056 は「黒3・白5 を並べる 56 通り」×「9か所の隙間から4か所選んで赤を入れる 126 通り」でした。この見方だと <strong>黒が隣り合うかどうかを、赤を入れる前の段階で見張れる</strong>のがポイントです。</p>
+
+<div class="box">
+  <p class="t">鍵：黒どうしの間に赤が入れば、黒は離れる</p>
+  <p style="margin:0">たとえば黒白の並びが <span class="f">W B B W W B W W</span> だったとすると、真ん中の <span class="f">B|B</span> の隙間に赤が入らない限り、黒は隣り合ったままです。つまり<strong>「元の並びで黒が隣り合っている箇所には、必ず赤を入れる」</strong>と決めればよい。</p>
+</div>
+
+<p>そこで黒3・白5の並び 56 通りを、<b>黒どうしが隣り合っている箇所の数 <span class="f">k</span></b> で分類します。<span class="f">k</span> か所は赤が確定で埋まるので、残り <span class="f">9 − k</span> か所から <span class="f">4 − k</span> か所を選べばよく、赤の入れ方は <span class="f"><sub>9−k</sub>C<sub>4−k</sub></span> 通り。</p>
+
+<table>
+  <tr><th><span class="f">k</span></th><th>黒白の並び</th><th>その通り数</th><th>赤の入れ方</th><th>積</th></tr>
+  <tr><td><span class="f">0</span></td><td>黒がどこも隣り合わない</td><td>白5の隙間6か所から3か所：<span class="f"><sub>6</sub>C<sub>3</sub> = 20</span></td><td><span class="f"><sub>9</sub>C<sub>4</sub> = 126</span></td><td><span class="f">2520</span></td></tr>
+  <tr><td><span class="f">1</span></td><td>黒2個だけがくっつく</td><td><span class="f">56 − 20 − 6 = 30</span></td><td><span class="f"><sub>8</sub>C<sub>3</sub> = 56</span></td><td><span class="f">1680</span></td></tr>
+  <tr><td><span class="f">2</span></td><td>黒3個が固まる（BBB）</td><td>ブロックを白5の隙間6か所に置く：<span class="f">6</span></td><td><span class="f"><sub>7</sub>C<sub>2</sub> = 21</span></td><td><span class="f">126</span></td></tr>
+</table>
+<p class="small"><span class="f">k = 1</span> は直接数えにくいので、全体 56 から「隣り合いゼロ」と「3個連続」を引いて出しています。<span class="f">BBB</span> は隣り合う箇所を2つ持つことに注意（<span class="f">B|B</span> が2か所）。</p>
+
+<div class="center f">2520 + 1680 + 126 = 4326 通り</div>
+
+<p>よって</p>
+<div class="center f">q = 4326/7056 = 721/1176 = <span class="ans">103/168</span></div>
+<p class="small">約分は <span class="f">6</span> で割って <span class="f">721/1176</span>、さらに <span class="f">7</span> で割って <span class="f">103/168</span>（<span class="f">103</span> は素数）。</p>
+
+<p class="small">(1) が公式一発なのに対し、(2) は<b>場合分けして地道に数える</b>問題です。東大の場合の数は近年こちらのタイプが主流で、<b>「どの段階で分類すれば数えやすいか」</b>を選ぶ力が問われます。ここでは「赤を入れる前の黒白の並び」で分類したのが効きました。</p>
+
+<div class="box key">
+  <p class="t">この問題から持ち帰るもの</p>
+  <p style="margin:0"><strong>「隣り合わない」と書いてあったら、○と仕切りの下限つき（各区画1個以上）に翻訳できる</strong>。基本編の「先に総数を固定して、どこで区切るかを数える」がそのまま効きます。</p>
+</div>
+
+<h2>3. 入試での化け方カタログ</h2>
+
+<p>問題文に H の字は出てきません。次の6つの型に化けて出ます。型が見えたら、あとは <span class="f"><sub>n+r−1</sub>C<sub>r</sub></span> に直して計算するだけです。<b>各型とも「なぜそうしていいか」と「小さい数での確かめ方」をセットにしてあります。</b></p>
+
+<p class="pat">型A：方程式の非負整数解（一番素直）</p>
+<p class="q"><span class="f">x + y + z = 10</span>（<span class="f">x, y, z ≥ 0</span> の整数）を満たす組 <span class="f">(x, y, z)</span> は何個か。</p>
+
+<p><b>なぜ H なのか。</b><span class="f">x</span> は「1番目の箱に入れる○の個数」、<span class="f">y</span> は2番目、<span class="f">z</span> は3番目——と読み替えると、これは<strong>同じ○を10個、区別のある3つの箱に配る</strong>問題そのものです。○を10個並べ、仕切りを2本入れる。</p>
+<div class="center f">○○○○|○○○|○○○　→　(x, y, z) = (4, 3, 3)</div>
+<p>場所は <span class="f">10 + 2 = 12</span> 個あり、そのうちどの2個が仕切りかを決めれば組が1つ決まるので</p>
+<div class="center f"><sub>3</sub>H<sub>10</sub> = <sub>12</sub>C<sub>2</sub> = (12·11)/2 = <span class="ans">66 個</span></div>
+
+<p class="small"><b>小さい数で確かめる：</b><span class="f">x + y + z = 2</span> なら <span class="f"><sub>3</sub>H<sub>2</sub> = <sub>4</sub>C<sub>2</sub> = 6</span>。実際 <span class="f">(2,0,0)(0,2,0)(0,0,2)(1,1,0)(1,0,1)(0,1,1)</span> の6個で合っています。<b>不安になったら必ずこの「小さい数で全部書く」をやること。</b></p>
+
+<p class="pat">型B：下限つき（「少なくとも1個」「2個以上」）→ 文字の置き換え</p>
+<p class="q"><span class="f">x + y + z = 10</span>, <span class="f">x ≥ 1, y ≥ 2, z ≥ 0</span> の整数解は何個か。</p>
+
+<p><span class="f"><sub>n</sub>H<sub>r</sub></span> が使えるのは<strong>すべての変数が「0以上」のとき</strong>だけです。下限が 0 でないなら、<b>0 以上になるように文字を置き換えて、条件そのものを消してしまう</b>のが正攻法。</p>
+<div class="center f">x′ = x − 1（<span class="f">≥ 0</span>）,　y′ = y − 2（<span class="f">≥ 0</span>）,　z はそのまま</div>
+<p>これを元の式に代入すると</p>
+<div class="center f">(x′ + 1) + (y′ + 2) + z = 10　⟺　x′ + y′ + z = 7</div>
+<p>右の式には <b>「≥ 0」以外の条件が1つも残っていません</b>。しかも <span class="f">(x, y, z)</span> と <span class="f">(x′, y′, z)</span> は1対1に対応する（片方が決まれば他方も決まる）ので、個数は等しい。よって</p>
+<div class="center f"><sub>3</sub>H<sub>7</sub> = <sub>9</sub>C<sub>2</sub> = (9·8)/2 = <span class="ans">36 個</span></div>
+
+<div class="box">
+  <p class="t">同じことの図での言い方（先渡し）</p>
+  <p style="margin:0">○を配る前に、<b>x の箱へ1個、y の箱へ2個だけ先に入れておく</b>。すると下限の条件はもう満たされているので、残った <span class="f">10 − 3 = 7</span> 個を自由に配ればよい。式の置き換え <span class="f">x′ = x − 1</span> は、この「先に渡した分を引いておく」を文字でやっているだけです。<b>どちらで書いても構いませんが、答案では置き換えのほうが説明が短くて済みます。</b></p>
+</div>
+
+<p class="small"><b>小さい数で確かめる：</b><span class="f">x + y + z = 4</span>, <span class="f">x ≥ 1, y ≥ 2</span> なら、置き換えて <span class="f">x′ + y′ + z = 1</span> なので <span class="f"><sub>3</sub>H<sub>1</sub> = <sub>3</sub>C<sub>1</sub> = 3</span> 個。実際 <span class="f">(1,2,1)(1,3,0)(2,2,0)</span> の3個。<br>
+<b>「どの箱にも1個以上」（空箱なし）も同じ処理</b>で、全部の変数に1個ずつ先に配ってから数えます。</p>
+
+<p class="pat">型C：不等式（≤）→ あまり箱を1つ足す</p>
+<p class="q"><span class="f">x + y + z ≤ n</span>（<span class="f">x, y, z ≥ 0</span> の整数）を満たす組の個数を <span class="f">n</span> で表せ。</p>
+
+<p>○と仕切りは<b>「ちょうど何個」という等式</b>しか扱えません。不等号のままでは○の個数が決まらず、盤面が作れない。そこで<strong>「余った分を引き受ける4つ目の箱」を新しい文字として用意し、等式に変える</strong>。</p>
+<div class="center f">w = n − (x + y + z)　とおくと　w ≥ 0　であり　x + y + z + w = n</div>
+<p>逆に <span class="f">x + y + z + w = n</span>（すべて <span class="f">≥ 0</span>）の解が与えられれば、<span class="f">w</span> を捨てるだけで元の不等式の解が1つ得られます。<b>この行き来が1対1</b>なので個数は同じ。変数が4つになったので</p>
+<div class="center f"><sub>4</sub>H<sub>n</sub> = <sub>n+3</sub>C<sub>3</sub> = <span class="ans">(n+1)(n+2)(n+3)/6</span></div>
+
+<p class="small"><b>小さい数で確かめる：</b><span class="f">n = 2</span> なら公式は <span class="f">3·4·5/6 = 10</span>。実際、和が0の組が1個、和が1の組が3個、和が2の組が6個で計10個。<br>
+青チャート重要例題35 (3) はこの型（変数5個＋あまり箱で <span class="f"><sub>6</sub>H<sub>3</sub> = <sub>8</sub>C<sub>3</sub> = 56</span>）。</p>
+
+<p class="pat">型D：上限つき（「4個以下」）→ 全体から引く（包除原理）</p>
+<p class="q"><span class="f">x + y + z = 10</span>, <span class="f">0 ≤ x, y, z ≤ 4</span> の整数解は何個か。</p>
+
+<p><b>下限は置き換えで消せるのに、上限は消せません。</b><span class="f">x ≤ 4</span> を <span class="f">x″ = 4 − x</span> と置き換えても、今度は <span class="f">x″</span> に上限がついて堂々巡りになるからです。そこで<strong>「上限を無視して数え、ルール違反を引く」</strong>という方針をとります。</p>
+
+<p>ここで大事なのが<b>「違反は1変数につき1回しか起こらない」ように分けて数える</b>こと。</p>
+<ul>
+  <li><b>上限なしの全体</b>：<span class="f"><sub>3</sub>H<sub>10</sub> = <sub>12</sub>C<sub>2</sub> = 66</span> 個</li>
+  <li><b><span class="f">x</span> が違反（<span class="f">x ≥ 5</span>）</b>：違反しているものだけを数えます。<span class="f">x ≥ 5</span> は<b>下限つき</b>なので、型Bと同じ置き換えがそのまま使えます。<span class="f">x′ = x − 5</span>（<span class="f">≥ 0</span>）とおいて代入すると
+    <div class="center f" style="margin:6px 0">(x′ + 5) + y + z = 10　⟺　x′ + y + z = 5　（3つとも <span class="f">≥ 0</span>）</div>
+    条件が「0以上」だけになったので <span class="f"><sub>3</sub>H<sub>5</sub> = <sub>7</sub>C<sub>2</sub> = 21</span> 個。<span class="f">y</span> の違反・<span class="f">z</span> の違反も同じ形なので、合わせて <span class="f">3 × 21 = 63</span> 個を引く
+    <br><span class="small">直接数えても確かめられます：<span class="f">x = 5, 6, …, 10</span> に対して <span class="f">y + z = 5, 4, …, 0</span> の解がそれぞれ <span class="f">6, 5, 4, 3, 2, 1</span> 個で、合計 <span class="f">21</span> 個。</span></li>
+  <li><b>2つ同時に違反（例：<span class="f">x ≥ 5</span> かつ <span class="f">y ≥ 5</span>）</b>：同じように <span class="f">x′ = x − 5, y′ = y − 5</span> とおくと <span class="f">x′ + y′ + z = 0</span> となり、解は <span class="f">(0,0,0)</span> の1個だけ（元に戻すと <span class="f">(x,y,z) = (5,5,0)</span>）。どの2つが違反するかで3通りなので <span class="f">3</span> 個。これらは上で<b>2回引かれてしまっている</b>ので、1回分を足し戻す</li>
+  <li><b>3つ同時に違反</b>：合計が <span class="f">15 > 10</span> になるので起こりえない（0個）</li>
+</ul>
+<div class="center f">66 − 63 + 3 = <span class="ans">6 個</span></div>
+<p class="small"><b>確かめる：</b>各文字が4以下で和が10になるのは <span class="f">(4,4,2)</span> と <span class="f">(4,3,3)</span> の並べ替えだけ。それぞれ3通りずつで <span class="f">3 + 3 = 6</span> 個。合っています。<br>
+<b>引いて足し戻す</b>のが包除原理。「2回引いたものを1回足す」という理由まで書けると答案として強いです。</p>
+
+<p class="pat">型E：単調に並んだ列（<span class="f">≤</span> が並ぶ）</p>
+<p class="q"><span class="f">1 ≤ a<sub>1</sub> ≤ a<sub>2</sub> ≤ a<sub>3</sub> ≤ a<sub>4</sub> ≤ 6</span> を満たす整数の組は何個か。</p>
+
+<p>一見すると H とは無関係に見えますが、<strong>「小さい順に並んだ列」と「重複を許して選んだ結果」は同じもの</strong>です。理由はこう:</p>
+<ul>
+  <li>組 <span class="f">(a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, a<sub>4</sub>)</span> が与えられれば、それは「1〜6 から4個（同じ数を何回選んでもよい）選んだ」結果とみなせる。</li>
+  <li>逆に「1〜6 から重複を許して4個選ぶ」と決めたら、<b>小さい順に並べる並べ方はただ1通り</b>。だから並び順で数え直す心配がない。</li>
+</ul>
+<p>この1対1対応により、6種類から重複を許して4個取る問題そのものになります。</p>
+<div class="center f"><sub>6</sub>H<sub>4</sub> = <sub>9</sub>C<sub>4</sub> = <span class="ans">126 個</span></div>
+
+<p class="small"><b>小さい数で確かめる：</b><span class="f">1 ≤ a<sub>1</sub> ≤ a<sub>2</sub> ≤ 3</span> なら <span class="f"><sub>3</sub>H<sub>2</sub> = <sub>4</sub>C<sub>2</sub> = 6</span>。実際 <span class="f">(1,1)(1,2)(1,3)(2,2)(2,3)(3,3)</span> の6個。<br>
+<b>よくある誤り：</b>サイコロを4個投げるときの「目の出方」<span class="f">6<sup>4</sup> = 1296</span> と混同しないこと。こちらは<b>どのサイコロがどの目か</b>まで区別した数え方で、別物です。</p>
+
+<div class="box">
+  <p class="t">等号が入らない（<span class="f">&lt;</span>）ときは、ずらして <span class="f">C</span> に落とす</p>
+  <p><span class="f">1 ≤ b<sub>1</sub> &lt; b<sub>2</sub> &lt; b<sub>3</sub> ≤ 10</span> のように<b>狭義の不等号</b>なら、単に「10個から3個選ぶ」<span class="f"><sub>10</sub>C<sub>3</sub></span> です（選べば小さい順が決まる）。</p>
+  <p style="margin:0">逆向きの変換も使えます。<span class="f">a<sub>1</sub> ≤ a<sub>2</sub> ≤ a<sub>3</sub></span> に対して <span class="f">b<sub>i</sub> = a<sub>i</sub> + i</span> と置き換えると <span class="f">b<sub>1</sub> &lt; b<sub>2</sub> &lt; b<sub>3</sub></span> になり、<b><span class="f">≤</span> の問題を <span class="f">&lt;</span> の問題（＝ ただの <span class="f">C</span>）に変えられます。</b>型Bの置き換えと同じ発想で、<b>条件を式変形で消す</b>やり方です。</p>
+</div>
+
+<p class="pat">型F：ものを人・箱に配る（区別の有無で全部変わる）</p>
+<p>同じ「配る」でも、<b>配るものに区別があるか</b>・<b>受け皿に区別があるか</b>で数え方が4通りに分かれます。ここを取り違えるのが最大の失点源。</p>
+<table>
+  <tr><th></th><th>箱に区別あり（A・B・C）</th><th>箱に区別なし（ただの3グループ）</th></tr>
+  <tr><th>ものに区別あり<br><span class="small">（番号つきのボール）</span></th><td><span class="f">k<sup>n</sup></span><br><span class="small">1個ずつ行き先を選ぶ</span></td><td>使った箱の個数で分類してから割る<br><span class="small">（東大1996 (3) の型）</span></td></tr>
+  <tr><th>ものに区別なし<br><span class="small">（同じ玉）</span></th><td><span class="f"><sub>k</sub>H<sub>n</sub></span><br><span class="small">○と仕切り</span></td><td>同じ数が何個あるかで分類してから割る<br><span class="small">（東大1996 (4) の型）</span></td></tr>
+</table>
+
+<div class="box">
+  <p class="t">具体例：ボール3個・箱3個で4マス全部を数えてみる</p>
+  <table>
+    <tr><th></th><th>箱に区別あり</th><th>箱に区別なし</th></tr>
+    <tr><th>ボール区別あり</th><td><span class="f">3<sup>3</sup> = 27</span></td><td><span class="f">5</span></td></tr>
+    <tr><th>ボール区別なし</th><td><span class="f"><sub>3</sub>H<sub>3</sub> = <sub>5</sub>C<sub>2</sub> = 10</span></td><td><span class="f">3</span></td></tr>
+  </table>
+  <p style="margin:8px 0 0">右下の <span class="f">3</span> は <span class="f">3 / 2+1 / 1+1+1</span> の3通り、右上の <span class="f">5</span> は前ページで書き出した5通り。<b>27 → 10 → 5 → 3 と、区別を1つ落とすたびに数が減る</b>のが見て取れます。<span class="f">27 ÷ 6 = 4.5</span>、<span class="f">10 ÷ 6</span> のような一律の割り算では絶対に出てこない数字だということも確認してください。</p>
+</div>
+<p class="small">この表に「空の箱があってもよいか」「1つの箱に1個までしか入れないか」という軸を足して <span class="f">2×2×3</span> の12通りに整理したものが、<b>写像12相</b>と呼ばれる分類です。東大1996年後期は、この表の4マスをそのまま4つの設問にした問題でした。</p>
+
+<h2>4. 判別チャート（迷ったらこの順に）</h2>
+
+<p>問題を読んだら、上から順にこの5つを自分に聞きます。<b>1と2で方針が決まり、3〜5は下ごしらえ</b>です。</p>
+
+<ol class="flow">
+  <li><b>配るものに区別はある？</b><br>
+  <b>ある</b>（番号つきのボール、A君B君に配る品物が別物）→ 1個ずつ行き先を選ぶ。<span class="f">k<sup>n</sup></span> や順列の world。<br>
+  <b>ない</b>（同じ玉、同じ100円玉、単に「何個ずつ」）→ <b>○と仕切り（H）</b>。<br>
+  <span class="small">判定法：「1番のボールと2番のボールを入れ替えたら、別の分け方になる？」なるなら区別あり。</span></li>
+
+  <li><b>受け皿（箱・人・種類）に区別はある？</b><br>
+  <b>ある</b>（A・B・C、太郎・次郎、りんご・みかん）→ そのまま <span class="f"><sub>n</sub>H<sub>r</sub></span> でよい。<br>
+  <b>ない</b>（「3つの組に分ける」「区別のつかない箱」）→ <b>一律に <span class="f">3!</span> で割らない</b>。使った箱の個数や、同じ数の個数でタイプ分けしてから割る。<br>
+  <span class="small">入試で差がつくのはここ。「割ってはいけない」ではなく<b>「分類してから割る」</b>が正解。</span></li>
+
+  <li><b>空（0個）を許す？　＝ 下限はいくつ？</b><br>
+  「少なくとも1個ずつ」「2個以上」とあれば、<b>その分を引いた新しい文字に置き換えて</b>下限を0にする（型B）。<br>
+  <span class="small">例：<span class="f">x ≥ 2</span> なら <span class="f">x′ = x − 2</span>。式に代入すれば条件は消える。</span></li>
+
+  <li><b>「合計 ≤」になっている？</b><br>
+  → <b>あまりを引き受ける文字を1つ足して「＝」にする</b>（型C）。変数が1個増えるので <span class="f">H</span> の左下の数も1増える。</li>
+
+  <li><b>各変数に上限がある？</b><br>
+  → 上限を無視して数え、<b>違反したものを引き、引きすぎた分を足し戻す</b>（型D・包除原理）。<br>
+  <span class="small">違反ケースは「<span class="f">x ≥ 上限+1</span>」という<b>下限つき</b>の問題なので、結局3の置き換えで処理できる。</span></li>
+</ol>
+
+<h2>5. 仕上げの3問</h2>
+
+<p>答えを見る前に、まず上のチャートで<b>「どの型か」だけ</b>を言葉にしてみてください。型さえ言えれば計算は機械的です。</p>
+
+<ol>
+  <li><p class="q">同じボール <span class="f">n</span> 個を A, B, C の3箱に、<b>各箱2個以上</b>になるように入れる方法は何通りか。（<span class="f">n ≥ 6</span>）</p>
+  <p><b>型の判定：</b>ボールは同じ（区別なし）、箱は A・B・C で区別あり → <span class="f">H</span> が使える。下限が 2 なので<b>型B（置き換え）</b>。</p>
+  <p><b>解答：</b>各箱の個数を <span class="f">x, y, z</span> とすると <span class="f">x + y + z = n</span>, <span class="f">x, y, z ≥ 2</span>。<br>
+  <span class="f">x′ = x − 2, y′ = y − 2, z′ = z − 2</span>（すべて <span class="f">≥ 0</span>）とおくと</p>
+  <div class="center f">x′ + y′ + z′ = n − 6</div>
+  <p>よって <span class="f"><sub>3</sub>H<sub>n−6</sub> = <sub>n−4</sub>C<sub>2</sub> = <span class="ans">(n−4)(n−5)/2 通り</span></span></p>
+  <p class="small"><b>検算：</b><span class="f">n = 6</span> なら <span class="f">(2)(1)/2 = 1</span>。確かに <span class="f">(2,2,2)</span> の1通りだけ。<span class="f">n = 7</span> なら <span class="f">3</span>、実際 <span class="f">(3,2,2)(2,3,2)(2,2,3)</span> の3通り。</p></li>
+
+  <li><p class="q"><span class="f">x + y + z + w = 15</span>（すべて 0 以上の整数）かつ <span class="f">x ≤ 5</span> を満たす組は何個か。</p>
+  <p><b>型の判定：</b>上限つきなので<b>型D</b>。ただし上限がついている変数は <span class="f">x</span> だけなので、引き算は1回で済みます（足し戻しは不要）。</p>
+  <p><b>解答：</b>上限を無視した全体は変数4つで</p>
+  <div class="center f"><sub>4</sub>H<sub>15</sub> = <sub>18</sub>C<sub>3</sub> = (18·17·16)/6 = 816</div>
+  <p>違反は <span class="f">x ≥ 6</span> のとき。<span class="f">x′ = x − 6 ≥ 0</span> と置き換えると <span class="f">x′ + y + z + w = 9</span> なので</p>
+  <div class="center f"><sub>4</sub>H<sub>9</sub> = <sub>12</sub>C<sub>3</sub> = (12·11·10)/6 = 220</div>
+  <div class="center f">816 − 220 = <span class="ans">596 個</span></div>
+  <p class="small"><b>なぜ足し戻しが要らないか：</b>上限があるのは <span class="f">x</span> だけなので「2つ同時に違反」が起こりえないから。もし <span class="f">y ≤ 5</span> も条件にあったら、型Dのように <span class="f">+</span> の項が必要になります。</p></li>
+
+  <li><p class="q">サイコロを3回振り、出た目を順に <span class="f">a, b, c</span> とする。<span class="f">a ≤ b ≤ c</span> となる目の出方は何通りか。また、その確率は。</p>
+  <p><b>型の判定：</b>単調に並んだ列なので<b>型E</b>。</p>
+  <p><b>解答：</b>「1〜6 の6種類から重複を許して3個選ぶ」ことと1対1に対応する（選んだ3個を小さい順に並べれば <span class="f">(a, b, c)</span> がただ1組決まる）ので</p>
+  <div class="center f"><sub>6</sub>H<sub>3</sub> = <sub>8</sub>C<sub>3</sub> = (8·7·6)/6 = <span class="ans">56 通り</span></div>
+  <p>目の出方の総数は <span class="f">6<sup>3</sup> = 216</span> 通りで、そのどれも同じ確率なので</p>
+  <div class="center f">56/216 = <span class="ans">7/27</span></div>
+  <p class="small"><b>注意：</b>分母は <span class="f">216</span>（どのサイコロが何の目かまで区別した数）で、<span class="f">56</span> ではありません。<b>数える対象を途中で取り替えない</b>——分子と分母で区別の有無を揃えるのが鉄則です。</p></li>
+</ol>
+
+<hr>
+
+<h2>出典について</h2>
+<p class="small">大学名・年度・問題番号まで確認できたのは <b>東京大学 1996年 後期 理科 第1問</b>（「写像12相」を背景とする有名問題）と <b>東京大学 2023年 前期 文科第3問・理科第2問</b>（文理共通）の2問です。<b>3章以降の例題は典型パターンとして書き起こしたもので、特定年度の過去問ではありません</b>。過去問そのものに当たるなら、東大の公式サイトの過去問公開ページや過去問アーカイブで「場合の数・確率」分野を横断して見るのが早いです。</p>
+
+</div>
+</body>
+</html>

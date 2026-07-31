@@ -1,0 +1,538 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\geometry{top=20mm, bottom=20mm, left=20mm, right=20mm}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\title{東京大学 令和8(2026)年度 前期日程 理科 物理 第1問\\\large ―― 解析力学（ラグランジュ形式）による解答 ――}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent
+出典：東京大学「令和8(2026)年度第2次学力試験問題」理科（物理 第1問）。
+問題文は公表 PDF に基づき，図は本稿で描き直した。
+
+\section*{問題}
+
+路面上を走る一輪車の運動を考えよう。図~\ref{fig:1} のように，一輪車と搭乗者を，
+動力が内蔵された車輪が先端に付いた剛体棒としてモデル化する。この剛体棒は太さと密度が
+一様であり，その長さ，質量はそれぞれ $L$，$m$ である。車輪の大きさと質量は考えなくてよい。
+ここでは，車輪と路面間にはたらく摩擦力は静止摩擦力のみとし，その静止摩擦係数を $\mu$ とする。
+この車輪付き剛体棒がすべらずに運動するとき，剛体棒は車輪と路面間の摩擦力を介して加速，
+減速する。重力加速度の大きさを $g$ とする。空気抵抗は無視してよい。
+
+\subsection*{Ⅰ}
+まず，剛体棒が水平面上で等加速度直線運動をする場合を考える。図~\ref{fig:1} のように，
+剛体棒が進行方向に加速するとき，車輪と路面の間ですべらずに加速することができる
+加速度の大きさの最大値を求めよ。
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[thick] (-0.6,0) -- (6.4,0);
+  \foreach \x in {-0.4,0.1,...,6.3} \draw[gray!70] (\x,0) -- (\x-0.28,-0.28);
+  \coordinate (P) at (1.6,0);
+  \coordinate (T) at (3.196,3.002);
+  \coordinate (G) at (2.398,1.501);
+  \draw[very thick] (P) -- (T);
+  \draw[fill=white,thick] (P) circle (0.17);
+  \fill (G) circle (0.075);
+  \node[right=3pt] at (G) {\small 重心};
+  \node[above right] at (T) {\small 剛体棒（質量 $m$，長さ $L$）};
+  % angle
+  \draw[->] (2.5,0) arc (0:62:0.9);
+  \node at (2.58,0.56) {\small $\theta$};
+  % forces
+  \draw[->,thick,blue] (P) -- ++(0,1.45) node[left] {\small $N$};
+  \draw[->,thick,blue] (P) -- ++(1.1,0) node[below right=-2pt] {\small $f$（静止摩擦力）};
+  \draw[->,thick,red] (G) -- ++(0,-0.6) node[midway,left=4pt] {\small $mg$};
+  % motion
+  \draw[->,very thick] (4.5,1.5) -- (5.9,1.5) node[midway,above] {\small 進行方向，加速度 $a$};
+  \node[align=center] at (0.3,2.1) {\small 車輪\\[-2pt] \small （大きさ・質量は無視）};
+  \draw[->,gray] (0.55,1.7) -- (1.45,0.25);
+\end{tikzpicture}
+\caption{設問Ⅰ：水平面上を等加速度直線運動する車輪付き剛体棒（側面図）。}
+\label{fig:1}
+\end{figure}
+
+\subsection*{Ⅱ}
+次に，剛体棒が水平な路面上で円運動をする場合を考える（図~\ref{fig:2}，進行方向の真後ろから
+見た図）。円運動の中心軸から車輪と路面の接触点までの水平距離を $R$ とする。ここで $L\ll R$
+であり，剛体棒が傾くことによる重心の円運動軌道の半径の変化は無視してよい。また，簡単のため
+剛体棒の進行方向への傾きは考えなくてよい。
+
+\begin{enumerate}
+\item[(1)] 剛体棒と水平面がなす角を $\theta$ とする。剛体棒が速さ $v_0$ で等速円運動をしている
+場合の $\tan\theta$ を $v_0,\ R,\ g$ のうち必要なものを用いて表せ。
+\item[(2)] 剛体棒がすべらずに等速円運動をすることができる速さの最大値を $v_1$ とする。
+$v_1$ を求めよ。
+\item[(3)] 速さ $v_0\ (<v_1)$ で等速円運動をしている状態から，半径 $R$ を保ったまま，剛体棒を
+進行方向に一定の加速度の大きさ $a$ でごく短時間のあいだ加速させる。このとき，車輪と路面の
+間にはたらく静止摩擦力の大きさを求めよ。ただし，車輪と路面間にすべりは生じていないものとする。
+\item[(4)] (3) において，剛体棒がすべることなく加速できる $a$ の最大値を求めよ。
+\end{enumerate}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[dashed] (0,-0.9) -- (0,3.7);
+  \node[above,align=center] at (0,3.7) {\small 円運動の中心軸};
+  \draw[thick] (-0.5,0) -- (6.6,0);
+  \foreach \x in {-0.3,0.2,...,6.5} \draw[gray!70] (\x,0) -- (\x-0.28,-0.28);
+  \coordinate (P) at (5.4,0);
+  \coordinate (T) at (3.704,2.713);
+  \coordinate (G) at (4.552,1.357);
+  \draw[very thick] (P) -- (T);
+  \draw[fill=white,thick] (P) circle (0.17);
+  \fill (G) circle (0.075);
+  % angle theta from leftward horizontal
+  \draw[->] (4.5,0) arc (180:122:0.9);
+  \node at (4.26,0.34) {\small $\theta$};
+  % forces
+  \draw[->,thick,blue] (P) -- ++(0,1.5) node[right] {\small $N$};
+  \draw[->,thick,blue] (P) -- ++(-1.15,0) node[below] {\small $f$};
+  \draw[->,thick,red] (G) -- ++(0,-0.6) node[midway,left=1pt] {\small $mg$};
+  % R
+  \draw[|<->|] (0,-0.85) -- (5.4,-0.85) node[midway,fill=white] {\small $R$};
+  % velocity into page
+  \node at (5.95,1.05) {$\otimes$};
+  \node[right=1pt] at (6.05,1.05) {\small $v_0$（紙面奥向き）};
+  \node[above right] at (T) {\small 剛体棒};
+\end{tikzpicture}
+\caption{設問Ⅱ：水平な路面上での円運動を進行方向の真後ろから見た図（$L\ll R$ なので縮尺は正確ではない）。}
+\label{fig:2}
+\end{figure}
+
+\subsection*{Ⅲ}
+最後に，剛体棒がすりばち状の路面上を円運動する場合を考える（図~\ref{fig:3}，進行方向の
+真後ろから見た図）。路面と水平面のなす角を $\phi\ \left(0<\phi<\dfrac{\pi}{2}\right)$ とする。
+また，設問Ⅱと同様に円運動の中心軸から剛体棒と路面の接触点までの水平距離を $R$ とする。
+$L\ll R$ であり，剛体棒が傾くことによる重心の円運動軌道の半径の変化は無視してよい。また，
+簡単のため剛体棒の進行方向への傾きは考えなくてよい。
+
+\begin{enumerate}
+\item[(1)] 剛体棒と水平面がなす角を $\theta$ とする。剛体棒が速さ $v_0$ で等速円運動をしている
+場合の $\tan\theta$ を $v_0,\ R,\ g,\ \phi$ のうち必要なものを用いて表せ。
+\item[(2)] 剛体棒がすべらずに等速円運動をすることができる速さの最大値を $v_2$ とする。
+$v_2$ を求めよ。ただし $\tan\phi<\dfrac{1}{\mu}$ とする。
+\item[(3)] 高速道路のカーブや競輪のコースでは，外側が高くなるように勾配がついている。
+この理由について，設問ⅡおよびⅢの結果にもとづいて簡潔に述べよ。
+\end{enumerate}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[dashed] (0,-2.2) -- (0,3.7);
+  \node[above,align=center] at (0,3.7) {\small 円運動の中心軸};
+  \draw[thick] (1.2,-1.529) -- (6.6,0.437);
+  \foreach \t in {0,0.09,...,1.0}
+    \draw[gray!70] ($(1.2,-1.529)!\t!(6.6,0.437)$) -- ++(-0.20,-0.32);
+  \coordinate (P) at (5.4,0);
+  \coordinate (T) at (3.704,2.713);
+  \coordinate (G) at (4.552,1.357);
+  \draw[dashed,gray] (3.4,0) -- (6.6,0);
+  \draw[very thick] (P) -- (T);
+  \draw[fill=white,thick] (P) circle (0.17);
+  \fill (G) circle (0.075);
+  \draw[->] (4.5,0) arc (180:122:0.9);
+  \node at (4.26,0.34) {\small $\theta$};
+  \draw[->] (6.25,0) arc (0:20:0.85);
+  \node at (6.42,0.19) {\small $\phi$};
+  \draw[->,thick,blue] (P) -- (4.853,1.504) node[above right=-2pt] {\small $N$};
+  \draw[->,thick,blue] (P) -- (4.494,-0.329) node[below left=-2pt] {\small $f$};
+  \draw[->,thick,red] (G) -- ++(0,-0.6) node[midway,left=1pt] {\small $mg$};
+  \draw[|<->|] (0,-2.05) -- (5.4,-2.05) node[midway,fill=white] {\small $R$};
+  \node at (5.95,1.05) {$\otimes$};
+  \node[right=1pt] at (6.05,1.05) {\small $v_0$};
+  \node[above right] at (T) {\small 剛体棒};
+\end{tikzpicture}
+\caption{設問Ⅲ：すりばち状（バンク角 $\phi$）の路面上での円運動。$N$ は路面に垂直，$f$ は路面に沿う。}
+\label{fig:3}
+\end{figure}
+
+\section*{解答・解説（解析力学による）}
+
+\subsection*{0. 答えのまとめ}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+設問 & 答\\
+\midrule
+Ⅰ & $a_{\max}=\mu g$\\
+Ⅱ(1) & $\tan\theta=\dfrac{gR}{v_0^{\,2}}$\\
+Ⅱ(2) & $v_1=\sqrt{\mu g R}$\\
+Ⅱ(3) & $f=m\sqrt{a^{2}+\dfrac{v_0^{\,4}}{R^{2}}}$\\
+Ⅱ(4) & $a_{\max}=\sqrt{\mu^{2}g^{2}-\dfrac{v_0^{\,4}}{R^{2}}}$\\
+Ⅲ(1) & $\tan\theta=\dfrac{gR}{v_0^{\,2}}$\quad（$\phi$ に依存しない）\\
+Ⅲ(2) & $v_2=\sqrt{\dfrac{gR(\mu+\tan\phi)}{1-\mu\tan\phi}}=\sqrt{gR\tan(\phi+\arctan\mu)}$\\
+Ⅲ(3) & バンクは摩擦円錐を $\phi$ だけ内側へ倒し，$\mu\to\tan(\phi+\arctan\mu)$ の置き換えを与えるから\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{1. 方針：なぜ解析力学が有利か}
+
+この問題の力学的な本質は「\textbf{接地点に働く未知の拘束力（垂直抗力 $N$・静止摩擦力 $f$）を
+どう扱うか}」に尽きる。ラグランジュ形式では次の役割分担が自動的に起こる。
+
+\begin{itemize}
+\item 棒の傾き $\theta$ は，接地点の位置を変えずに変化させられる。すなわち $\theta$ の
+仮想変位に対して $N$ と $f$ は\textbf{仕事をしない}。したがって $\theta$ の
+Euler--Lagrange 方程式には $N,f$ が\textbf{一切現れない}。設問Ⅱ(1)・Ⅲ(1) の傾き角は，
+力のつり合いを一切書かずにこの 1 本の式から出る。
+\item 逆に $N,f$ そのものを問う設問（Ⅰ，Ⅱ(2)(3)(4)，Ⅲ(2)）では，接地点の座標を
+一時的に自由変数に昇格させ，拘束力を\textbf{未定乗数}として復活させる。この乗数の
+Euler--Lagrange 方程式は，結局「重心の運動方程式」に一致する。
+\end{itemize}
+
+以下，一般化座標は
+\[
+  \theta:\ \text{剛体棒が水平面となす角},\qquad
+  \psi:\ \text{接地点の方位角}\ (\text{直線運動の場合は接地点の位置}\ x_\mathrm{P})
+\]
+の 2 つを取る。車輪は質量・大きさを持たないので，車輪の回転角は運動エネルギーに寄与せず，
+自由度として数えなくてよい（すべらない条件は車輪の回転角を接地点の変位に結びつけるだけである）。
+
+\subsection*{2. ラグランジアンの構成（円運動の場合）}
+
+円柱座標 $(\rho,\psi,z)$ を取り，接地点 $\mathrm{P}$ を $\rho=R$，$z=z_\mathrm{P}$ に固定する。
+$z_\mathrm{P}$ は路面形状で決まる\textbf{定数}である（水平路面なら $z_\mathrm{P}=0$，バンク角
+$\phi$ のすりばち路面でも，$\rho=R$ に固定する限り $z_\mathrm{P}$ は定数）。
+
+棒に沿って接地点から距離 $s\ (0\le s\le L)$ の位置にある質量要素 $\dfrac{m}{L}\dd s$ は
+\[
+  \rho(s)=R-s\cos\theta,\qquad z(s)=z_\mathrm{P}+s\sin\theta
+\]
+にあり，その速度の 2 乗は
+\[
+  |\boldsymbol{v}(s)|^{2}=\dot\rho^{2}+\rho^{2}\dot\psi^{2}+\dot z^{2}
+  =s^{2}\dot\theta^{2}+\bigl(R-s\cos\theta\bigr)^{2}\dot\psi^{2}.
+\]
+よって運動エネルギーは棒に沿った積分で厳密に求まり，
+\[
+  T=\int_{0}^{L}\frac{1}{2}\frac{m}{L}|\boldsymbol{v}(s)|^{2}\dd s
+   =\frac{m}{2}\left[\frac{L^{2}}{3}\dot\theta^{2}
+     +\left(R^{2}-RL\cos\theta+\frac{L^{2}}{3}\cos^{2}\theta\right)\dot\psi^{2}\right],
+\]
+\[
+  V=\int_{0}^{L}\frac{m}{L}g\,z(s)\,\dd s=mg\left(z_\mathrm{P}+\frac{L}{2}\sin\theta\right),
+  \qquad \mathcal{L}=T-V.
+\]
+$\dot\theta^{2}$ の係数 $\dfrac{m L^{2}}{3}$ は，棒の\textbf{端まわり}の慣性モーメント
+$I_\mathrm{P}=\dfrac{mL^{2}}{3}$ にほかならない。
+
+\paragraph{ここが要点。}$\phi$ は $z_\mathrm{P}$ という\textbf{定数}を通してしか
+$\mathcal{L}$ に入らない。定数はポテンシャルの原点をずらすだけで運動方程式を変えない。
+したがって\textbf{バンク角 $\phi$ は $\theta$ の運動方程式に影響しない}――
+設問Ⅲ(1) の答が設問Ⅱ(1) と同じで $\phi$ を含まないことが，計算する前に見えてしまう。
+
+\subsection*{3. 傾き角の方程式}
+
+$\theta$ についての Euler--Lagrange 方程式
+$\dfrac{\dd}{\dd t}\dfrac{\partial\mathcal{L}}{\partial\dot\theta}
+-\dfrac{\partial\mathcal{L}}{\partial\theta}=0$ を書き下すと，等速円運動
+$\dot\psi=\omega=\dfrac{v_0}{R}$（一定）のもとで
+\begin{equation}
+  \frac{mL^{2}}{3}\ddot\theta
+  =\frac{mL}{2}\left(R\omega^{2}\sin\theta-g\cos\theta\right)
+   -\frac{mL^{2}}{3}\omega^{2}\sin\theta\cos\theta .
+  \label{eq:theta}
+\end{equation}
+右辺第 1 項と第 2 項の比は $O(L/R)$ なので，$L\ll R$ の下で第 2 項を落として
+\begin{equation}
+  \ddot\theta=\frac{3}{2L}\left(\frac{v_0^{\,2}}{R}\sin\theta-g\cos\theta\right).
+  \label{eq:theta2}
+\end{equation}
+
+\subsubsection*{設問Ⅱ(1)・Ⅲ(1)}
+
+等速円運動では $\theta$ は一定，すなわち $\ddot\theta=0$ であるから，式~\eqref{eq:theta2} より
+\[
+  \frac{v_0^{\,2}}{R}\sin\theta=g\cos\theta
+  \qquad\Longrightarrow\qquad
+  \boxed{\ \tan\theta=\frac{gR}{v_0^{\,2}}\ }
+\]
+第 2 節で述べたとおり $\phi$ は現れないので，これが設問Ⅱ(1) と設問Ⅲ(1) の共通の答である。
+
+なお有限の $L$ を保つと，式~\eqref{eq:theta} から
+\[
+  \tan\theta=\frac{gR}{v_0^{\,2}}\cdot\frac{1}{1-\dfrac{2L}{3R}\cos\theta}
+  \simeq\frac{gR}{v_0^{\,2}}\left(1+\frac{2L}{3R}\cos\theta\right)
+\]
+という $O(L/R)$ の補正がつく。「$L\ll R$」「傾きによる軌道半径の変化は無視」という
+問題文の断りは，この補正を捨てることに対応している。
+
+\subsubsection*{一輪車が不安定であること（補足）}
+
+式~\eqref{eq:theta2} を平衡値 $\theta_{*}$ のまわりで展開すると
+\[
+  \frac{\partial\ddot\theta}{\partial\theta}\bigg|_{\theta_{*}}
+  =\frac{3}{2L}\left(\frac{v_0^{\,2}}{R}\cos\theta_{*}+g\sin\theta_{*}\right)>0
+  \qquad\left(0<\theta_{*}<\frac{\pi}{2}\right)
+\]
+となり，係数が正すなわち\textbf{不安定}である（$\theta$ が少しずれると指数関数的に離れる）。
+倒立振り子と同じ構造で，現実の一輪車が搭乗者の絶え間ない操作を必要とする理由がここにある。
+本問の「等速円運動している」という設定は，この不安定平衡上に乗せ続けている状況を指す。
+
+\subsection*{4. 拘束力（$N$，$f$）の取り出し}
+
+拘束力を問う設問のために，接地点を固定していた拘束
+$\rho_\mathrm{P}=R$，$z_\mathrm{P}=\text{const}$ を外し，未定乗数（＝接地点に働く外力
+$\boldsymbol{F}=(F_\rho,F_\psi,F_z)$）を右辺に置いた Euler--Lagrange 方程式を書く。
+$L\ll R$ の下で棒の重心は接地点とほぼ同じ位置・同じ速度で動くので，これらは重心の
+運動方程式そのものになる：
+\[
+  m\bigl(\ddot\rho_G-\rho_G\dot\psi^{2}\bigr)=F_\rho,\qquad
+  \frac{1}{\rho_G}\frac{\dd}{\dd t}\bigl(m\rho_G^{2}\dot\psi\bigr)=F_\psi,\qquad
+  m\ddot z_G=F_z-mg .
+\]
+定常状態（$\dot\theta=0$，$\rho_G\simeq R$）では $\ddot\rho_G=\ddot z_G=0$，
+$\rho_G\ddot\psi=a$（進行方向の加速度）だから
+\begin{equation}
+  F_\rho=-\frac{mv_0^{\,2}}{R}\ (\text{中心向き}),\qquad
+  F_\psi=ma,\qquad
+  F_z=mg .
+  \label{eq:force}
+\end{equation}
+接地点に働く外力は路面からの垂直抗力と静止摩擦力だけなので，あとはこの
+$\boldsymbol{F}$ を路面の法線方向・接線方向に分解して $|f|\le\mu N$ を課せばよい。
+
+\subsection*{5. 設問Ⅰ：直線加速}
+
+水平面上の直線運動では，接地点の位置を $x_\mathrm{P}(t)$，棒の傾きを（進行方向へ倒れる向きに）
+$\theta$ として
+\[
+  x(s)=x_\mathrm{P}+s\cos\theta,\qquad z(s)=s\sin\theta,
+\]
+\[
+  T=\frac{m}{2}\left[\dot x_\mathrm{P}^{2}-L\sin\theta\,\dot\theta\,\dot x_\mathrm{P}
+   +\frac{L^{2}}{3}\dot\theta^{2}\right],\qquad
+  V=\frac{mgL}{2}\sin\theta .
+\]
+$\theta$ の Euler--Lagrange 方程式は，$\ddot x_\mathrm{P}=a$ のとき
+\[
+  \frac{mL^{2}}{3}\ddot\theta=\frac{mL}{2}\bigl(a\sin\theta-g\cos\theta\bigr).
+\]
+円運動の式~\eqref{eq:theta2} と全く同じ形であり，$\dfrac{v_0^{\,2}}{R}\leftrightarrow a$ の
+対応になっている（遠心力と慣性力の役割が同じであることの表れ）。等加速度運動では
+$\ddot\theta=0$ だから
+\[
+  \tan\theta=\frac{g}{a},
+  \qquad\text{すなわち鉛直から測った前傾角 }\alpha\text{ は }\tan\alpha=\frac{a}{g}.
+\]
+この式は，$a$ をどれだけ大きくしても $0<\alpha<\dfrac{\pi}{2}$ の範囲で常に解を持つ。
+つまり\textbf{加速度の上限は「棒が倒れること」からは決まらず，すべりだけで決まる}。
+
+拘束力は第 4 節と同様に $x_\mathrm{P},z_\mathrm{P}$ の方程式から得られ，
+傾きが一定（$\dot\theta=\ddot\theta=0$）なので重心の鉛直加速度は $0$，水平加速度は $a$：
+\[
+  N=mg,\qquad f=ma .
+\]
+すべらない条件 $f\le\mu N$ より
+\[
+  ma\le\mu mg\qquad\Longrightarrow\qquad \boxed{\ a_{\max}=\mu g\ }
+\]
+
+\subsection*{6. 設問Ⅱ：水平な路面上の円運動}
+
+\subsubsection*{(1)}
+第 3 節より
+\[
+  \boxed{\ \tan\theta=\frac{gR}{v_0^{\,2}}\ }
+\]
+$v_0\to0$ で $\theta\to\dfrac{\pi}{2}$（直立），$v_0$ が大きいほど内側に深く倒れる。
+
+\subsubsection*{(2)}
+水平路面なので式~\eqref{eq:force} の $F_z$ が垂直抗力，水平成分が静止摩擦力である。
+等速（$a=0$）だから
+\[
+  N=mg,\qquad f=\frac{mv_0^{\,2}}{R}.
+\]
+$f\le\mu N$ より $\dfrac{v_0^{\,2}}{R}\le\mu g$，したがって
+\[
+  \boxed{\ v_1=\sqrt{\mu g R}\ }
+\]
+このとき (1) の傾きは $\tan\theta=\dfrac{gR}{\mu gR}=\dfrac{1}{\mu}$，すなわち
+鉛直からの傾き角が $\arctan\mu$（\textbf{摩擦角}）に達した瞬間である。
+接地点に働く力は必ず棒に沿う向き（重心を通る向き）なので，
+「棒が摩擦円錐の縁に一致したときすべり始める」という幾何が成り立っている。
+
+\subsubsection*{(3)}
+式~\eqref{eq:force} で $a\neq0$ とすればよい。路面が水平なので静止摩擦力は水平面内にあり，
+中心向き成分 $\dfrac{mv_0^{\,2}}{R}$ と進行方向成分 $ma$ の合成である：
+\[
+  \boxed{\ f=\sqrt{(ma)^{2}+\left(\frac{mv_0^{\,2}}{R}\right)^{2}}
+        =m\sqrt{a^{2}+\frac{v_0^{\,4}}{R^{2}}}\ }
+\]
+（垂直抗力は $N=mg$ のまま。）
+
+なお厳密には，進行方向に加速すると棒は設問Ⅰのように前方へも傾き，その傾きは
+$\tan\alpha=\dfrac{a}{g}$ に向かって $\theta$ 方向の自由度が応答する。問題文の
+「進行方向への傾きは考えなくてよい」「ごく短時間」は，この自由度を凍結してよい，
+という指示である。
+
+\subsubsection*{(4)}
+$f\le\mu N=\mu mg$ より $a^{2}+\dfrac{v_0^{\,4}}{R^{2}}\le\mu^{2}g^{2}$，したがって
+\[
+  \boxed{\ a_{\max}=\sqrt{\mu^{2}g^{2}-\frac{v_0^{\,4}}{R^{2}}}\ }
+\]
+$v_0\to v_1=\sqrt{\mu gR}$ で $a_{\max}\to0$（曲がるだけで摩擦を使い切る）。
+$v_0\to0$ で $a_{\max}\to\mu g$ となり，設問Ⅰに一致する。
+
+\subsection*{7. 設問Ⅲ：すりばち状の路面上の円運動}
+
+\subsubsection*{(1)}
+第 2 節で見たとおり，$\phi$ はラグランジアンに定数 $mgz_\mathrm{P}$ としてしか入らないので
+$\theta$ の運動方程式は式~\eqref{eq:theta2} のまま変わらない：
+\[
+  \boxed{\ \tan\theta=\frac{gR}{v_0^{\,2}}\ }\qquad(\phi\ \text{は不要})
+\]
+物理的には，「重心にかかる重力と遠心力の合力（大きさ $m\sqrt{g^{2}+(v_0^{2}/R)^{2}}$）が
+棒に沿う向きになること」が傾きを決めており，路面の傾きはこの条件に無関係だからである。
+路面が変わっても\textbf{搭乗者の傾き方は変わらない}。
+
+\subsubsection*{(2)}
+接地点に働く力は式~\eqref{eq:force}（$a=0$）で与えられ，これを路面の法線・接線方向に分解する。
+成分は（水平外向き，鉛直上向き）で書く。中心軸に近づく向きを内向きと呼ぶことにすると，
+路面の法線は $\hat{n}=(-\sin\phi,\cos\phi)$（内向きに傾く），
+接線（内向き下り方向）を $\hat{t}=(-\cos\phi,-\sin\phi)$ に取ると，
+\[
+  \begin{cases}
+    \text{水平成分：} & N\sin\phi+f\cos\phi=\dfrac{mv^{2}}{R}\\[4pt]
+    \text{鉛直成分：} & N\cos\phi-f\sin\phi=mg
+  \end{cases}
+  \qquad\Longrightarrow\qquad
+  \begin{cases}
+    N=m\left(\dfrac{v^{2}}{R}\sin\phi+g\cos\phi\right)\\[6pt]
+    f=m\left(\dfrac{v^{2}}{R}\cos\phi-g\sin\phi\right)
+  \end{cases}
+\]
+$\tan\phi<\dfrac{1}{\mu}$ のとき $\cos\phi-\mu\sin\phi>0$ だから，$f\le\mu N$ は
+\[
+  \frac{v^{2}}{R}\bigl(\cos\phi-\mu\sin\phi\bigr)\le g\bigl(\sin\phi+\mu\cos\phi\bigr)
+  \quad\Longleftrightarrow\quad
+  v^{2}\le gR\,\frac{\mu+\tan\phi}{1-\mu\tan\phi}.
+\]
+したがって
+\[
+  \boxed{\ v_2=\sqrt{\frac{gR(\mu+\tan\phi)}{1-\mu\tan\phi}}
+        =\sqrt{gR\tan\bigl(\phi+\arctan\mu\bigr)}\ }
+\]
+$\phi\to0$ で $v_2\to\sqrt{\mu gR}=v_1$ となり設問Ⅱ(2) に一致する。
+また $\tan\phi\to\dfrac{1}{\mu}$ で $v_2\to\infty$：このとき摩擦円錐が水平方向を含み，
+どれだけ速くてもすべらない（実際には $L\ll R$ や剛体近似が先に破れる）。
+
+\paragraph{摩擦円錐による見通しのよい導出。}
+接地点に働く合力は，鉛直から中心軸側へ角 $\beta=\arctan\dfrac{v^{2}}{gR}$ 傾いている
+（これは (1) より $\beta=\dfrac{\pi}{2}-\theta$，すなわち\textbf{棒の傾きそのもの}）。
+一方，路面の法線は鉛直から中心軸側へ角 $\phi$ 傾いており，すべらない条件は
+「合力が法線から測って $\arctan\mu$ 以内」である：
+\[
+  \beta\le\phi+\arctan\mu
+  \quad\Longleftrightarrow\quad
+  \frac{v^{2}}{gR}\le\tan\bigl(\phi+\arctan\mu\bigr).
+\]
+バンクは\textbf{摩擦円錐をまるごと $\phi$ だけ内側に倒す}操作であり，
+$\mu\to\tan(\phi+\arctan\mu)$ という置き換えを引き起こす，というのが結論である。
+
+\subsubsection*{(3)}
+設問Ⅱ(2) と設問Ⅲ(2) を比べると
+\[
+  \frac{v_2^{\,2}}{v_1^{\,2}}=\frac{1}{\mu}\cdot\frac{\mu+\tan\phi}{1-\mu\tan\phi}>1
+  \qquad(\phi>0)
+\]
+であり，外側を高くすると同じ半径・同じ摩擦係数でもすべらずに曲がれる速さの上限が上がる。
+
+理由は，傾いた路面では垂直抗力が中心向きの水平成分 $N\sin\phi$ を持ち，
+向心力の一部を\textbf{摩擦に頼らずに}供給できるためである。摩擦だけで曲がる水平路面では
+向心力は $\mu mg$ が上限だが，バンクがあると上限が $mg\tan(\phi+\arctan\mu)$ まで増える。
+路面が濡れる・凍るなどして $\mu$ が下がった場合でも $\tan\phi$ の分だけ余裕が残るので，
+高速道路のカーブや競輪場のバンクは安全余裕を確保する設計になっている。
+なお設問Ⅲ(1) より，搭乗者（車体）の傾き $\theta$ はバンクの有無で変わらない。
+バンクが変えるのは「倒れ方」ではなく「すべりにくさ」だけである。
+
+\subsection*{8. 数値例とまとめ}
+
+$\mu=0.8$，$R=20\ \mathrm{m}$，$g=9.8\ \mathrm{m/s^{2}}$ とすると
+$v_1=\sqrt{\mu gR}=12.5\ \mathrm{m/s}\ (45.1\ \mathrm{km/h})$，
+そのときの棒の傾きは $\theta=\arctan(1/\mu)=51.3^{\circ}$（鉛直から $38.7^{\circ}$）。
+バンクをつけると次のように上限速度が伸びる。
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\phi$ & $v_2\ [\mathrm{m/s}]$ & $v_2\ [\mathrm{km/h}]$ & $v_2/v_1$\\
+\midrule
+$0^{\circ}$  & 12.5 & 45.1 & 1.00\\
+$10^{\circ}$ & 14.9 & 53.7 & 1.19\\
+$20^{\circ}$ & 17.9 & 64.6 & 1.43\\
+$30^{\circ}$ & 22.4 & 80.6 & 1.79\\
+$40^{\circ}$ & 31.3 & 112.5 & 2.50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % axes
+  \draw[->] (-0.2,0) -- (6.1,0) node[right] {\small $\phi\ [\mathrm{deg}]$};
+  \draw[->] (0,-0.2) -- (0,4.5) node[above] {\small $v_2/\sqrt{gR}$};
+  \foreach \d/\x in {0/0,10/1.2,20/2.4,30/3.6,40/4.8}
+    \draw (\x,0) -- (\x,-0.1) node[below] {\small \d};
+  \foreach \v/\y in {1/1.35,2/2.7,3/4.05}
+    \draw (0,\y) -- (-0.1,\y) node[left] {\small \v};
+  % mu = 0.8
+  \draw[very thick,blue] plot coordinates {
+    (0.000,1.207) (0.180,1.240) (0.360,1.273) (0.540,1.307) (0.720,1.342)
+    (0.900,1.378) (1.080,1.414) (1.260,1.452) (1.440,1.491) (1.620,1.532)
+    (1.800,1.574) (1.980,1.618) (2.160,1.664) (2.340,1.713) (2.520,1.765)
+    (2.700,1.819) (2.880,1.877) (3.060,1.940) (3.240,2.007) (3.420,2.080)
+    (3.600,2.160) (3.780,2.247) (3.960,2.345) (4.140,2.454) (4.320,2.578)
+    (4.500,2.720) (4.680,2.886) (4.860,3.085) (5.040,3.329) (5.220,3.638)
+    (5.400,4.050)};
+  \node[blue] at (2.3,3.35) {\small $\mu=0.8$};
+  \draw[blue,thin] (2.9,3.35) -- (3.75,2.28);
+  % mu = 0.4
+  \draw[very thick,red,dashed] plot coordinates {
+    (0.000,0.854) (0.180,0.886) (0.360,0.918) (0.540,0.949) (0.720,0.980)
+    (0.900,1.011) (1.080,1.042) (1.260,1.073) (1.440,1.105) (1.620,1.136)
+    (1.800,1.168) (1.980,1.200) (2.160,1.232) (2.340,1.265) (2.520,1.299)
+    (2.700,1.334) (2.880,1.369) (3.060,1.405) (3.240,1.443) (3.420,1.482)
+    (3.600,1.522) (3.780,1.564) (3.960,1.607) (4.140,1.653) (4.320,1.701)
+    (4.500,1.752) (4.680,1.806) (4.860,1.863) (5.040,1.925) (5.220,1.991)
+    (5.400,2.062)};
+  \node[red] at (4.15,0.72) {\small $\mu=0.4$};
+  \draw[red,thin] (4.15,0.90) -- (4.15,1.66);
+  % v1 marker
+  \draw[gray,dotted] (0,1.207) -- (5.6,1.207);
+  \node[gray,above right=-2pt] at (5.5,1.207) {\small $v_1$};
+\end{tikzpicture}
+\caption{バンク角 $\phi$ に対する限界速度 $v_2/\sqrt{gR}=\sqrt{\tan(\phi+\arctan\mu)}$。
+$\phi=0$ の切片が設問Ⅱ(2) の $v_1/\sqrt{gR}=\sqrt{\mu}$ にあたる。}
+\end{figure}
+
+\paragraph{解析力学で解いて見えたこと。}
+\begin{enumerate}
+\item 傾き角 $\theta$ を一般化座標に選ぶと，未知の拘束力 $N,f$ は $\theta$ の
+Euler--Lagrange 方程式から自動的に落ちる。設問Ⅱ(1)・Ⅲ(1) は「力のつり合いの図」を
+描かずに 1 本の式から出る。
+\item バンク角 $\phi$ はラグランジアンに\textbf{定数}としてしか入らないので，
+$\theta$ の運動方程式を変えない。設問Ⅲ(1) が $\phi$ を含まないのは偶然ではなく，
+この構造的な理由による。
+\item 直線加速（設問Ⅰ）と円運動（設問Ⅱ）は，$a\leftrightarrow\dfrac{v_0^{2}}{R}$ の
+置き換えで同一の $\theta$ 方程式に写る。
+\item 平衡 $\theta_{*}$ は不安定であり，一輪車は本質的に能動制御を要する系である。
+\item 拘束力が必要な設問だけ未定乗数を復活させれば，そこはニュートン力学の
+「重心の運動方程式＋摩擦円錐 $|f|\le\mu N$」に帰着する。
+\end{enumerate}
+
+\end{document}

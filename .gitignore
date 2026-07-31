@@ -1,0 +1,21 @@
+# build.sh が生成する分割 PNG（配布用・再生成できる）
+png/
+_full_raw.png
+
+# LaTeX の中間ファイル
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+Thumbs.db
+.DS_Store
