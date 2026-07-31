@@ -16,7 +16,11 @@ WIN_H=20000
 mkdir -p pdf png
 
 targets=("$@")
-if [ ${#targets[@]} -eq 0 ]; then targets=(*.html); fi
+if [ ${#targets[@]} -eq 0 ]; then
+  # index.html は一覧ページなので PDF にしない
+  targets=()
+  for f in *.html; do [ "$f" = "index.html" ] || targets+=("$f"); done
+fi
 
 for html in "${targets[@]}"; do
   stem="${html%.html}"

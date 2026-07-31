@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重複組合せ（○と仕切り／nHr） — study-notes</title>
+<meta name="description" content="重複組合せ nHr と「○と仕切り」の解説ノート。基本編と入試編の2本。">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../index.html">study<span class="dot">·</span>notes</a>
+    <nav class="crumbs">
+      <span class="sep">/</span> <a href="../index.html">数学</a>
+      <span class="sep">/</span> <span>重複組合せ</span>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="ダークモードに切り替え">◐</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="hero">
+    <h1>重複組合せ<br><span class="f"><sub>n</sub>H<sub>r</sub></span> と「○と仕切り」</h1>
+    <p>同じものを重複ありで選ぶ数え方を、<b>○を先に並べて、どこで区切るかを数える</b>という一つの見方から通します。基本編を読んでから入試編へ。</p>
+  </div>
+
+  <ul class="list">
+    <li>
+      <p class="ttl"><a href="重複組合せ_基本.html">基本編 — ○と仕切りのしくみ</a><span class="tag">15分</span></p>
+      <p class="desc">柿・みかん・りんごを5個買う話から始めて、<span class="f"><sub>n</sub>H<sub>r</sub> = <sub>n+r−1</sub>C<sub>r</sub></span> が図のどこから出てくるかを示します。「同じものの3つの顔」（選び方・方程式の解・単調列）、青チャート数A 重要例題35 (1)(2)(3)、練習4問つき。</p>
+      <p class="links">
+        <a href="重複組合せ_基本.html">ブラウザで読む</a>
+        <a href="pdf/重複組合せ_基本.pdf">PDF</a>
+      </p>
+    </li>
+    <li>
+      <p class="ttl"><a href="重複組合せ_入試編.html">入試編 — 大学入試でこう出る</a><span class="tag">30分</span></p>
+      <p class="desc">問題文に「重複組合せを使え」とは書いてありません。どこを見て H だと判断するかを、東大の実際の問題（1996年後期 理科第1問／2023年前期 文科第3問・理科第2問）と、6つの化け方カタログ（下限つき・上限つき・不等式・単調列・区別の有無）で身につけます。</p>
+      <p class="links">
+        <a href="重複組合せ_入試編.html">ブラウザで読む</a>
+        <a href="pdf/重複組合せ_入試編.pdf">PDF</a>
+      </p>
+    </li>
+  </ul>
+
+  <div class="box key">
+    <p class="t">この2本を貫いている考え方</p>
+    <p style="margin:0">数える対象を「何をいくつ選ぶか」で追いかけると場合分けが増える。そこで<strong>先に総数（○の個数）を固定してしまい、自由なのは「どこで区切るか」だけにする</strong>。決めるものを取り替えることで、数え上げが組合せ1つに化けます。</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <a href="../index.html">← 数学</a>
+    <a href="https://github.com/takumayellow/study-notes">GitHub</a>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>

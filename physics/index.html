@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理 — study-notes</title>
+<meta name="description" content="東大入試の物理を、微分方程式・ラプラス変換・解析力学で解き直した解説集。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">study<span class="dot">·</span>notes</a>
+    <nav class="crumbs"><span class="sep">/</span> <span>物理</span></nav>
+    <button class="theme-toggle" type="button" aria-label="ダークモードに切り替え">◐</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="hero">
+    <h1>物理</h1>
+    <p>東京大学 前期日程「物理」を、<b>微分方程式・ラプラス変換・解析力学</b>で解き直した解説集。東大物理には毎年「微分方程式を書けば終わる箇所」があり、高校範囲では解けないので出題側が回避装置（「十分長い時間が経過すると」「グラフ9択」「定数を与えない」など）を仕込んでいます。その装置を外して正面から解くと何が見えるか、を年度ごとに扱います。</p>
+  </div>
+
+  <ul class="list">
+    <li>
+      <p class="ttl"><a href="東大入試/2024/第1問_微分方程式/todai2024_q1.pdf">令和6（2024）第1問Ⅲ — 連立微分方程式とラプラス変換</a><span class="tag">PDF 9頁</span></p>
+      <p class="desc">ばねで結ばれた2物体とベルトコンベア。自由度2の時間発展は保存則では原理的に届かず、問題文は「ばね定数 2k 相当」の誘導で埋めています。誘導を使わず、運動方程式2本をラプラス変換で解きます。</p>
+      <p class="links">
+        <a href="東大入試/2024/第1問_微分方程式/todai2024_q1.pdf">PDF</a>
+        <a href="https://github.com/takumayellow/study-notes/tree/main/physics/東大入試/2024/第1問_微分方程式">LaTeX ソース・検算スクリプト</a>
+      </p>
+    </li>
+    <li>
+      <p class="ttl"><a href="東大入試/2025/第3問_微分方程式/todai2025_q3.pdf">令和7（2025）第3問Ⅰ — 非線形微分方程式の数値解</a><span class="tag">PDF</span></p>
+      <p class="desc">断熱気体を圧縮する台車。真の姿は閉形式解を持たない非線形微分方程式で、だから「v–t グラフを9択から選べ」という形にせざるを得なかった設問です。数値的に解くと、選択肢を見比べずに答が確定します。</p>
+      <p class="links">
+        <a href="東大入試/2025/第3問_微分方程式/todai2025_q3.pdf">PDF</a>
+        <a href="https://github.com/takumayellow/study-notes/tree/main/physics/東大入試/2025/第3問_微分方程式">LaTeX ソース・検算スクリプト</a>
+      </p>
+    </li>
+    <li>
+      <p class="ttl"><a href="東大入試/2026/第1問_解析力学/todai2026_q1.pdf">令和8（2026）第1問 — 解析力学（ラグランジュ形式）</a><span class="tag">PDF 9頁</span></p>
+      <p class="desc">一輪車（車輪付きの一様剛体棒）。ラグランジュ形式で解き直したうえで、入試の力学では拘束力そのものが答であることが多く、拘束力を消す解析力学の旨みが限定的である理由まで書いています。</p>
+      <p class="links">
+        <a href="東大入試/2026/第1問_解析力学/todai2026_q1.pdf">PDF</a>
+        <a href="https://github.com/takumayellow/study-notes/tree/main/physics/東大入試/2026/第1問_解析力学">LaTeX ソース・検算スクリプト</a>
+      </p>
+    </li>
+  </ul>
+
+  <div class="box">
+    <p class="t">まとめの記事</p>
+    <p style="margin:0">回避装置の分類、公表3年分の全大問の走査結果、旧年度の候補は
+    <a href="https://github.com/takumayellow/study-notes/blob/main/physics/東大入試/README.md">東大入試 物理の README</a> にまとめてあります。</p>
+  </div>
+
+  <p class="small">解説中の数式はすべて各フォルダの <code>scripts/verify.py</code> の assert で固定してあり、<code>python scripts/verify.py</code> が通ることを確認しています。問題文は東京大学が公表している PDF に基づきます（図は描き直し）。</p>
+
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <a href="../index.html">← study-notes</a>
+    <a href="https://github.com/takumayellow/study-notes">GitHub</a>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
