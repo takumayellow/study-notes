@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まどか☆マギカの黒板問題 — study-notes</title>
+<meta name="description" content="『魔法少女まどか☆マギカ』の見滝原中学校の黒板に登場する数学問題2本（14で割った余り／フェルマーの小定理型の証明）を、出典を明記しながら解説します。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="note">
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">study<span class="dot">·</span>notes</a>
+    <nav class="crumbs">
+      <span class="sep">/</span> <a href="index.html">数学</a>
+      <span class="sep">/</span> <span>まどか☆マギカの黒板問題</span>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="ダークモードに切り替え">◐</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <h1>『魔法少女まどか☆マギカ』<br>見滝原中学校の黒板問題</h1>
+  <p class="lead">ほむらが転校生としてやってくる教室のシーンで、黒板に書かれている（あるいは名指しで解かされる）数学の問題を2本、出典つきで解説します。<b>アニメの実フレームは埋め込まず</b>、問題文の文字起こしと解答の組み立て直しだけを載せています。</p>
+
+  <div class="box warn">
+    <p class="t">このノートで確認できたこと・できなかったこと</p>
+    <p style="margin:0 0 8px">見滝原中学は劇中で<b>何周も繰り返される時間ループ（世界線）</b>の舞台なので、「転校初日の黒板」の場面自体が複数回描かれています。どの問題がどの話数の場面で使われたかは、ファンサイト間でも記述が割れており、<b>1つの話数に1つの問題という単純な対応にはなっていません</b>。このノートでは、</p>
+      <ul style="margin:0 0 8px;padding-left:1.2em">
+        <li>問題文と解答の筋道は複数の情報源で突き合わせて確認できたもの、</li>
+        <li>「作中でキャラクターが黒板に書いた手書きの解答をそのまま文字起こししたもの」ではなく、<b>私が自分で組み立て直した解答</b>であること、</li>
+        <li>どの話数のどの場面かは、確認できた範囲だけを明記し、断定できない部分は断定しないこと</li>
+      </ul>
+    <p style="margin:0">を方針にしています。「アニメで実際に黒板に書かれていた模範解答の一言一句」までは、私が確認できた情報源の中には見つかりませんでした。</p>
+  </div>
+
+  <h2>1. 見滝原中学と「転校生ほむら」の教室</h2>
+  <p>ほむらが転校生として自己紹介をするシーンをきっかけに、<b>中学2年生の内容としては明らかに難しい</b>と複数のファンサイトで話題になる数学の問題が、教室の黒板に映ったり、先生に名指しされて解かされたりします。</p>
+  <p>以下の2問は、いずれも見滝原中学の黒板・授業シーンの問題として複数のファンサイトが取り上げているもので、<b>3つある転校初日の世界線のどこかで登場した問題</b>として、話数を断定しすぎない形で紹介します。</p>
+
+  <h2>2. 問題A — 2次方程式の整数解を14で割った余り</h2>
+
+  <div class="box">
+    <p class="q">ある整数を14で割った商は整数、余りは0以上14未満の整数とします。<span class="f">a</span> は14で割ると6余る整数、<span class="f">b</span> は14で割ると1余る整数です。2次方程式 <span class="f">x<sup>2</sup> − 2ax + b = 0</span> が整数解をもちます。この整数解を14で割った余りを求めてください。</p>
+  </div>
+  <p class="src">出典：岩倉隆詞「見滝原中学校の数学」（<a href="https://note.com/biz_tk/n/n0ebec2ceed09">note.com/biz_tk</a>）。同記事では合同式を使わない解法だと「だいぶ煩雑になる」とも述べられています。</p>
+
+  <h3>合同式で追う</h3>
+  <p>条件を合同式で書くと <span class="f">a ≡ 6 (mod 14)</span>、<span class="f">b ≡ 1 (mod 14)</span>。まず <span class="f">a<sup>2</sup></span> を mod 14 で計算します。<span class="f">a = 14k + 6</span>（<span class="f">k</span> は整数）とおくと</p>
+  <div class="center f">a<sup>2</sup> = 196k<sup>2</sup> + 168k + 36 ≡ 36 ≡ 8 (mod 14)</div>
+  <p>（<span class="f">196</span> も <span class="f">168</span> も14の倍数なので消えます。）解の公式より整数解は</p>
+  <div class="center f">x = a ± √(a<sup>2</sup> − b)</div>
+  <p><span class="f">x</span> が整数なので、判別式の中身 <span class="f">D = a<sup>2</sup> − b</span> は<b>平方数</b>でなければなりません。<span class="f">D ≡ 8 − 1 = 7 (mod 14)</span> です。<span class="f">D = t<sup>2</sup></span>（<span class="f">t</span> は0以上の整数）とおいて、<span class="f">t<sup>2</sup> ≡ 7 (mod 14)</span> を満たす <span class="f">t</span> を mod 14 の範囲でしらみつぶしに調べると</p>
+  <div class="center f">t ≡ 0,1,2,…,13 に対する t<sup>2</sup> mod 14 は 0,1,4,9,2,11,8,7,8,11,2,9,4,1</div>
+  <p><span class="f">7</span> になるのは <span class="f">t ≡ 7 (mod 14)</span> のときだけです。よって</p>
+  <div class="center f">x ≡ a ± t ≡ 6 ± 7 (mod 14)</div>
+  <p>プラス側は <span class="f">6 + 7 = 13</span>、マイナス側は <span class="f">6 − 7 = −1 ≡ 13 (mod 14)</span>。<b>符号によらずどちらも 13 になる</b>ので、答えは1つに定まります。</p>
+  <div class="center f"><span class="ans">求める余りは 13</span></div>
+
+  <div class="box key">
+    <p class="t">具体例で確かめる</p>
+    <p style="margin:0">たとえば <span class="f">a = 6</span>（<span class="f">14·0+6</span>）、<span class="f">b = −13</span>（<span class="f">14·(−1)+1</span>、確かに14で割ると1余る）を選ぶと、方程式は</p>
+    <div class="center f">x<sup>2</sup> − 12x − 13 = 0 ⟺ (x − 13)(x + 1) = 0</div>
+    <p style="margin:0">で <span class="f">x = 13, −1</span>。どちらも14で割った余りは13です。上の一般論と一致します。</p>
+  </div>
+
+  <h2>3. 問題B — フェルマーの小定理型の証明</h2>
+
+  <div class="box">
+    <p class="q"><span class="f">p</span> は素数、<span class="f">n</span> は自然数とします。<span class="f">(1 + n)<sup>p</sup> − n<sup>p</sup> − 1</span> が <span class="f">p</span> で割り切れることを証明してください。</p>
+  </div>
+  <p class="src">出典：<a href="https://tacmasi.blogspot.com/2011/03/10-2.html">tacmasi さんのブログ記事「魔法少女まどか☆マギカ 第10話 数学 問2」</a>。同記事によれば、これは第10話「もう誰にも頼らない」劇中で先生に指名されたほむらが解く問題として登場します（該当シーンは本編2分13秒付近と記載）。あわせて<a href="https://tiro-finale.hatenablog.com/entry/2018/12/22/234112">理学部まど科「まどマギに出てきた数学の問題とちょっとした解説」</a>にも同じ問題の解説があります。</p>
+
+  <h3>二項定理で展開する</h3>
+  <p>二項定理より</p>
+  <div class="center f">(1 + n)<sup>p</sup> = Σ<sub>k=0</sub><sup>p</sup> <sub>p</sub>C<sub>k</sub> n<sup>k</sup> = 1 + Σ<sub>k=1</sub><sup>p−1</sup> <sub>p</sub>C<sub>k</sub> n<sup>k</sup> + n<sup>p</sup></div>
+  <p>（<span class="f">k = 0</span> の項が1、<span class="f">k = p</span> の項が <span class="f">n<sup>p</sup></span>。）これを問題の式に代入すると、両端の <span class="f">1</span> と <span class="f">n<sup>p</sup></span> がちょうど打ち消し合って</p>
+  <div class="center f">(1 + n)<sup>p</sup> − n<sup>p</sup> − 1 = Σ<sub>k=1</sub><sup>p−1</sup> <sub>p</sub>C<sub>k</sub> n<sup>k</sup></div>
+  <p>となります。あとは<strong><span class="f">1 ≤ k ≤ p−1</span> の範囲で <sub>p</sub>C<sub>k</sub> が必ず <span class="f">p</span> の倍数になる</strong>ことさえ言えれば、右辺全体が <span class="f">p</span> の倍数だと分かります。</p>
+
+  <h3>なぜ <span class="f"><sub>p</sub>C<sub>k</sub></span> は <span class="f">p</span> の倍数なのか（コメント欄で指摘されていた「厳密な証明」）</h3>
+  <p>定義から</p>
+  <div class="center f"><sub>p</sub>C<sub>k</sub> · k!(p−k)! = p!　⟺　<sub>p</sub>C<sub>k</sub> · k!(p−k)! = p · (p−1)!</div>
+  <p><span class="f">1 ≤ k ≤ p−1</span> のとき、<span class="f">k!</span> と <span class="f">(p−k)!</span> はどちらも <span class="f">p</span> 未満の整数だけの積です。<span class="f">p</span> は素数なので、<span class="f">p</span> より小さい整数をどれだけ掛け合わせても <span class="f">p</span> では割り切れません（<b>素数の性質そのもの</b>）。つまり <span class="f">k!(p−k)!</span> は <span class="f">p</span> と互いに素です。</p>
+  <p>右辺の <span class="f">p·(p−1)!</span> は明らかに <span class="f">p</span> の倍数で、それが <span class="f"><sub>p</sub>C<sub>k</sub></span> と <span class="f">k!(p−k)!</span>（<span class="f">p</span> と互いに素）の積に等しいのですから、<span class="f">p</span> の倍数の部分を担っているのは <span class="f"><sub>p</sub>C<sub>k</sub></span> の方しかありません。よって</p>
+  <div class="center f"><span class="ans"><sub>p</sub>C<sub>k</sub> は p の倍数（1 ≤ k ≤ p−1）</span></div>
+
+  <h3>まとめる</h3>
+  <p>したがって、ある整数 <span class="f">c<sub>k</sub></span>（<span class="f">= <sub>p</sub>C<sub>k</sub>/p</span>）を使って</p>
+  <div class="center f">(1 + n)<sup>p</sup> − n<sup>p</sup> − 1 = Σ<sub>k=1</sub><sup>p−1</sup> <sub>p</sub>C<sub>k</sub> n<sup>k</sup> = p · Σ<sub>k=1</sub><sup>p−1</sup> c<sub>k</sub> n<sup>k</sup></div>
+  <p>と書けるので、<span class="f">(1+n)<sup>p</sup> − n<sup>p</sup> − 1</span> は <span class="f">p</span> の倍数です。（証明終）</p>
+  <p class="small">これはフェルマーの小定理 <span class="f">a<sup>p</sup> ≡ a (mod p)</span> の帰納法による証明の中核部分と同じ議論です。<span class="f">n = a</span> として <span class="f">(1+a)<sup>p</sup> ≡ a<sup>p</sup> + 1 (mod p)</span> が言え、<span class="f">a<sup>p</sup> ≡ a</span> の仮定と合わせて <span class="f">(a+1)<sup>p</sup> ≡ a+1</span> が出る、という帰納法の1段分にあたります。</p>
+
+  <h2>4. 世界線と出典まとめ</h2>
+  <p>この2問がそれぞれどの世界線・どの話数の場面かは、確認できた範囲では次の通りです。</p>
+  <ul class="list">
+    <li>
+      <p class="ttl">問題B（フェルマーの小定理型）</p>
+      <p class="desc">tacmasi さんのブログが第10話「もう誰にも頼らない」劇中（2分13秒付近）でほむらが指名されて解く場面として具体的に特定しています。第10話は転校初日の回想（＝一番最初の世界線に近いループ）を描く回でもあり、公式サイトのあらすじも「とある少女の転校風景」から始まると紹介しています。</p>
+      <p class="links"><a href="https://www.madoka-magica.com/tv/story/10.html">公式サイト：第10話あらすじ →</a></p>
+    </li>
+    <li>
+      <p class="ttl">問題A（14で割った余り）</p>
+      <p class="desc">note.com の解説記事は問題文と解答を詳しく載せていますが、記事自体には話数の明記がありませんでした。転校生ほむらが登場する黒板シーンの問題として複数のファンサイトで言及されており、上記のように<b>3つの世界線のどこかの転校初日</b>で使われた問題である可能性が高いものの、どの話数かをこのノートで断定はしません。</p>
+      <p class="links"><a href="https://www.madoka-magica.com/tv/story/01.html">公式サイト：第1話あらすじ →</a></p>
+    </li>
+  </ul>
+
+  <div class="box">
+    <p class="t">参考にした情報源（外部リンクのみ・アニメ画像は埋め込んでいません）</p>
+    <ul style="margin:0;padding-left:1.2em">
+      <li><a href="https://note.com/biz_tk/n/n0ebec2ceed09">岩倉隆詞「見滝原中学校の数学」（note.com）</a> — 問題Aの問題文・解答</li>
+      <li><a href="https://tacmasi.blogspot.com/2011/03/10-2.html">tacmasi さんのブログ「魔法少女まどか☆マギカ 第10話 数学 問2」</a> — 問題Bの問題文・話数の特定</li>
+      <li><a href="https://tiro-finale.hatenablog.com/entry/2018/12/22/234112">理学部まど科「まどマギに出てきた数学の問題とちょっとした解説」</a> — 問題Bの別解説</li>
+      <li><a href="https://qiita.com/Suzuka22/items/ed186c6d63e914f16585">Suzuka22「まどマギのほむらちゃんが解いている数学の問題をpythonで解いてみた」（Qiita）</a> — 別解の実装例</li>
+      <li><a href="https://www.madoka-magica.com/">魔法少女まどか☆マギカ 公式サイト</a> — あらすじ等の一次情報</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <a href="index.html">← 数学</a>
+    <a href="https://github.com/takumayellow/study-notes">GitHub</a>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
