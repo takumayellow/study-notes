@@ -7,6 +7,8 @@
 
 | ファイル | 内容 |
 |---|---|
+| `naruto2024_q4.html` | 同じ内容の HTML ノート（サイト掲載用。図はインライン SVG） |
+| `scripts/gen_figs.py` | HTML の図を生成して `<!-- fig:NAME -->` の間に書き込む（`python scripts/gen_figs.py`） |
 | `naruto2024_q4.tex` | 問題文 + 解答解説の LaTeX ソース（`ltjsarticle` + LuaLaTeX、図はすべて TikZ） |
 | `naruto2024_q4.pdf` | コンパイル済み（5 ページ） |
 
