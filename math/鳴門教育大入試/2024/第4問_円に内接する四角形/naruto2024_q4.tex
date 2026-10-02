@@ -1,0 +1,372 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\geometry{top=20mm, bottom=20mm, left=20mm, right=20mm}
+
+\title{問題4（円に内接する四角形の面積）解答・解説}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{問題}
+\textbf{問題4}\quad 円に内接する四角形 ABCD において，線分 AC と線分 BD の交点を P とする．四角形 ABCD の面積を $S$ とするとき，次の問いに答えよ．
+\begin{enumerate}
+  \item[(1)] $S$ を $\mathrm{AC}$，$\mathrm{BD}$，$\angle \mathrm{APD}$ を用いて表せ．
+  \item[(2)] 角度 $\alpha,\beta$ を $0^\circ<\alpha<180^\circ$，$0^\circ<\beta<180^\circ$ を満たす一定の値とする．半径 $1$ の円に内接する四角形 ABCD で $\angle\mathrm{BAD}=\alpha$ かつ $\angle\mathrm{APD}=\beta$ を満たすものを考える．
+  \begin{enumerate}
+    \item[(i)] $S$ を $\mathrm{AC}$，$\alpha$，$\beta$ を用いて表せ．
+    \item[(ii)] $S$ に最大値が存在するかどうかを調べよ．
+  \end{enumerate}
+\end{enumerate}
+
+\section*{解答・解説}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  \draw[thick] (0,0) circle (1);
+  \coordinate (A) at (205:1);
+  \coordinate (B) at (285:1);
+  \coordinate (C) at (20:1);
+  \coordinate (D) at (115:1);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw (A)--(C) (B)--(D);
+  \coordinate (P) at (intersection of A--C and B--D);
+  \foreach \p/\pos in {A/left,B/below,C/right,D/above} \fill (\p) circle (0.025) node[\pos] {\p};
+  \fill (P) circle (0.025) node[below right] {P};
+  \node[red] at ($(P)!0.28!(A)!0.5!($(P)!0.28!(D)$)$) {$\beta$};
+  \node[blue] at ($(A)!0.22!(B)!0.5!($(A)!0.22!(D)$)$) {$\alpha$};
+  \node[gray] at (245:1.13) {$2a$};
+  \node[gray] at (332:1.13) {$2b$};
+  \node[gray] at (68:1.13) {$2c$};
+  \node[gray] at (160:1.13) {$2d$};
+\end{tikzpicture}
+
+{\small 弧 AB, BC, CD, DA の中心角をそれぞれ $2a,2b,2c,2d$ とする（(2)(ii) で使用）}
+\end{center}
+
+\subsection*{(1)}
+$\theta=\angle\mathrm{APD}$ とおく．4 本の半直線 PA, PB, PC, PD がつくる角は
+\[
+  \angle\mathrm{APD}=\angle\mathrm{BPC}=\theta,\qquad
+  \angle\mathrm{APB}=\angle\mathrm{CPD}=180^\circ-\theta
+\]
+であり，$\sin(180^\circ-\theta)=\sin\theta$ だから，4 つの三角形の面積はすべて「2 辺の積 $\times\frac12\sin\theta$」になる．四角形を P で 4 つに分けて
+\begin{align*}
+  S &= \triangle\mathrm{PAB}+\triangle\mathrm{PBC}+\triangle\mathrm{PCD}+\triangle\mathrm{PDA}\\
+    &= \tfrac12\sin\theta\,\bigl(\mathrm{PA}\cdot\mathrm{PB}+\mathrm{PB}\cdot\mathrm{PC}+\mathrm{PC}\cdot\mathrm{PD}+\mathrm{PD}\cdot\mathrm{PA}\bigr)\\
+    &= \tfrac12\sin\theta\,(\mathrm{PA}+\mathrm{PC})(\mathrm{PB}+\mathrm{PD}).
+\end{align*}
+$\mathrm{PA}+\mathrm{PC}=\mathrm{AC}$，$\mathrm{PB}+\mathrm{PD}=\mathrm{BD}$ より
+\[
+  \boxed{\,S=\frac12\,\mathrm{AC}\cdot\mathrm{BD}\,\sin\angle\mathrm{APD}\,}
+\]
+（この式は円に内接することを使っておらず，対角線が交わる四角形一般で成り立つ．）
+
+\subsection*{(2)(i)}
+$\triangle\mathrm{ABD}$ は半径 $1$ の円に内接するので，正弦定理より
+\[
+  \frac{\mathrm{BD}}{\sin\angle\mathrm{BAD}}=2\cdot 1
+  \quad\Longrightarrow\quad \mathrm{BD}=2\sin\alpha .
+\]
+これを (1) に代入して
+\[
+  \boxed{\,S=\mathrm{AC}\,\sin\alpha\sin\beta\,}
+\]
+
+\subsection*{(2)(ii)}
+$\sin\alpha\sin\beta\,(>0)$ は定数なので，\textbf{AC の取りうる値の範囲}を調べればよい．
+
+\paragraph{条件を弧で書く．}
+図のように弧 AB, BC, CD, DA（他の頂点を含まない側）の中心角を $2a,2b,2c,2d$ とおく．
+\[
+  a,b,c,d>0,\qquad a+b+c+d=180^\circ .
+\]
+円周角はその弧の中心角の半分なので，
+\begin{itemize}
+  \item $\alpha=\angle\mathrm{BAD}$ は弧 BCD に対する円周角で，$\alpha=b+c$．
+  \item $\triangle\mathrm{APD}$ において $\angle\mathrm{PAD}=\angle\mathrm{CAD}=c$（弧 CD），$\angle\mathrm{PDA}=\angle\mathrm{BDA}=a$（弧 AB）だから
+        $\beta=180^\circ-a-c=b+d$．
+  \item $\varphi=\angle\mathrm{ABC}$ は弧 CDA に対する円周角で $\varphi=c+d$．$\triangle\mathrm{ABC}$ に正弦定理を使うと
+        \[
+          \mathrm{AC}=2\sin\varphi .
+        \]
+\end{itemize}
+
+\paragraph{$\varphi$ の動く範囲．}
+$b=t$ とおくと，$b+c=\alpha$，$b+d=\beta$，$a+b+c+d=180^\circ$ から
+\[
+  c=\alpha-t,\qquad d=\beta-t,\qquad a=180^\circ-\alpha-\beta+t,\qquad \varphi=c+d=\alpha+\beta-2t .
+\]
+$a,b,c,d>0$ は
+\[
+  \max(0,\ \alpha+\beta-180^\circ)<t<\min(\alpha,\ \beta)
+\]
+と同値である．$0^\circ<\alpha,\beta<180^\circ$ よりこの区間は空でなく，逆に区間内の任意の $t$ に対し，中心角 $2a,2b,2c,2d$ の弧を順に並べれば条件を満たす四角形が実際にとれる．したがって $\varphi$ は\textbf{開区間}
+\[
+  |\alpha-\beta|<\varphi<\min(\alpha+\beta,\ 360^\circ-\alpha-\beta)
+\]
+をちょうど動く（両端は頂点が重なる退化した場合で，四角形にならない）．
+
+\paragraph{最大値の判定．}
+$\mathrm{AC}=2\sin\varphi$ は $0^\circ<\varphi\le 90^\circ$ で増加，$90^\circ\le\varphi<180^\circ$ で減少する．開区間上で最大値をとれるのは，$\varphi=90^\circ$ が区間の内部にあるときに限る．すなわち
+\[
+  |\alpha-\beta|<90^\circ<\min(\alpha+\beta,\ 360^\circ-\alpha-\beta)
+  \iff
+  |\alpha-\beta|<90^\circ \text{ かつ } 90^\circ<\alpha+\beta<270^\circ .
+\]
+
+\begin{itemize}
+  \item \textbf{$|\alpha-\beta|<90^\circ$ かつ $90^\circ<\alpha+\beta<270^\circ$ のとき：最大値が存在する．}
+        $\varphi=90^\circ$，つまり $t=\dfrac{\alpha+\beta-90^\circ}{2}$ のとき AC は直径（$\mathrm{AC}=2$）となり，
+        \[
+          \boxed{\,S\ \text{の最大値}=2\sin\alpha\sin\beta\,}
+        \]
+        このとき $\angle\mathrm{ABC}=\angle\mathrm{ADC}=90^\circ$ である．
+  \item \textbf{それ以外のとき：最大値は存在しない．}
+        $\varphi$ の区間が $90^\circ$ の片側に収まるため，$\sin\varphi$ は区間上で単調になり，区間の端（退化した場合）に近づくほど大きくなるが，端には到達しない．上限は
+        \[
+          \sup S=
+          \begin{cases}
+            2\sin\alpha\sin\beta\,\sin|\alpha-\beta| & (|\alpha-\beta|\ge 90^\circ)\\[2pt]
+            2\sin\alpha\sin\beta\,\sin(\alpha+\beta) & (\alpha+\beta\le 90^\circ)\\[2pt]
+            -2\sin\alpha\sin\beta\,\sin(\alpha+\beta) & (\alpha+\beta\ge 270^\circ)
+          \end{cases}
+        \]
+        で，これは $S$ の値としては実現されない（具体例は次の補足）．
+\end{itemize}
+
+\subsection*{補足：最大値が存在しない場合を具体例で見る}
+
+\paragraph{見通しのよい関係式．}
+$x=\angle\mathrm{BAC}$ とおく．
+\begin{itemize}
+  \item $\angle\mathrm{APD}$ は $\triangle\mathrm{ABP}$ の外角なので $\beta=\angle\mathrm{BAC}+\angle\mathrm{ABD}$，よって $\angle\mathrm{ABD}=\beta-x$．
+  \item 同じ弧 CD に対する円周角なので $\angle\mathrm{DBC}=\angle\mathrm{DAC}=\alpha-x$．
+\end{itemize}
+したがって
+\[
+  \angle\mathrm{ABC}=\angle\mathrm{ABD}+\angle\mathrm{DBC}=\alpha+\beta-2x,
+  \qquad \mathrm{AC}=2\sin\angle\mathrm{ABC}.
+\]
+$x$ を動かすと四角形の形が変わり，$\angle\mathrm{ABC}$ が変わる．AC を直径（$=2$）にするには $\angle\mathrm{ABC}=90^\circ$ が必要だが，$\alpha,\beta$ によってはこれが\textbf{どの $x$ でも実現できない}．
+
+\paragraph{例1：$\alpha=\beta=30^\circ$（$\alpha+\beta\le 90^\circ$ の型）．}
+$x>0$ なので
+\[
+  \angle\mathrm{ABC}=60^\circ-2x<60^\circ<90^\circ .
+\]
+$\angle\mathrm{ABC}$ は常に鋭角で $60^\circ$ 未満，よって $\mathrm{AC}=2\sin(60^\circ-2x)<2\sin60^\circ=\sqrt3$ で，\textbf{AC は直径になれない}．
+AC を大きくするには $x=\angle\mathrm{BAC}$ を小さくするしかなく，$x\to0$ で\textbf{B が C に近づいていく}．$x=0$ では B と C が一致して三角形 ACD になり，四角形ではなくなる．
+
+\begin{center}
+\begin{tabular}{cc}
+\begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.8289);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (1.1570,-1.3789);
+\coordinate (B) at (-1.1570,-1.3789);
+\coordinate (C) at (-0.0000,-1.8000);
+\coordinate (D) at (0.6156,-1.6914);
+\coordinate (P) at (0.4018,-1.6537);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (-1.3769,-1.6409) {B};
+\node[font=\small] at (-0.0000,-2.1420) {C};
+\node[font=\small] at (0.7326,-2.0128) {D};
+\node[font=\small] at (1.3769,-1.6409) {A};
+\end{tikzpicture} & \begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.6070);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (1.3789,-1.1570);
+\coordinate (B) at (-1.3789,-1.1570);
+\coordinate (C) at (-0.9000,-1.5588);
+\coordinate (D) at (0.3126,-1.7727);
+\coordinate (P) at (-0.4789,-1.4846);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (-1.6409,-1.3769) {B};
+\node[font=\small] at (-1.0710,-1.8550) {C};
+\node[font=\small] at (0.3720,-2.1095) {D};
+\node[font=\small] at (1.6409,-1.3769) {A};
+\end{tikzpicture}\\
+$x=20^\circ$：$\mathrm{AC}\approx0.684$，$S\approx0.171$ & $x=10^\circ$：$\mathrm{AC}\approx1.286$，$S\approx0.321$\\[10pt]
+\begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.4304);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (1.5096,-0.9804);
+\coordinate (B) at (-1.5096,-0.9804);
+\coordinate (C) at (-1.3989,-1.1328);
+\coordinate (D) at (0.0942,-1.7975);
+\coordinate (P) at (-1.2280,-1.1238);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (-1.9001,-0.9887) {B};
+\node[font=\small] at (-1.5275,-1.5016) {C};
+\node[font=\small] at (0.1121,-2.1391) {D};
+\node[font=\small] at (1.7964,-1.1666) {A};
+\end{tikzpicture} & \begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.3500);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (1.5588,-0.9000);
+\coordinate (B) at (-1.5588,-0.9000);
+\coordinate (C) at (-1.5588,-0.9000);
+\coordinate (D) at (-0.0000,-1.8000);
+\draw[thick,dashed] (A)--(B)--(C)--(D)--cycle;
+\draw[red,very thick,dashed] (A)--(C);
+\node[font=\small] at (-1.8550,-1.0710) {B$=$C};
+\node[font=\small] at (-0.0000,-2.1420) {D};
+\node[font=\small] at (1.8550,-1.0710) {A};
+\end{tikzpicture}\\
+$x=3^\circ$：$\mathrm{AC}\approx1.618$，$S\approx0.405$ & $x=0^\circ$：B$=$C で三角形に退化（$\mathrm{AC}=\sqrt3$）
+\end{tabular}
+\end{center}
+
+$S=\mathrm{AC}\sin30^\circ\sin30^\circ=\dfrac{\mathrm{AC}}{4}$ なので，$S$ は $\dfrac{\sqrt3}{4}\approx0.433$ にいくらでも近づくが，到達しない．
+どの四角形を選んでも，$x$ を半分にした四角形のほうが $S$ は大きい．つまり「一番大きい四角形」が存在しない．これが最大値が存在しない理由である．
+
+\paragraph{例2：$\alpha=150^\circ,\ \beta=30^\circ$（$|\alpha-\beta|\ge 90^\circ$ の型）．}
+$\angle\mathrm{ABD}=\beta-x>0$ より $x<30^\circ$ なので
+\[
+  \angle\mathrm{ABC}=180^\circ-2x>120^\circ>90^\circ .
+\]
+今度は $\angle\mathrm{ABC}$ が常に鈍角で $120^\circ$ より大きく，やはり AC は直径になれない．$\mathrm{AC}=2\sin(180^\circ-2x)$ は $x$ を大きくするほど増え，$x\to30^\circ$ で $\angle\mathrm{ABD}\to0$，すなわち\textbf{D が A に近づいていく}．$x=30^\circ$ では D と A が一致して三角形 ABC に退化する．
+
+\begin{center}
+\begin{tabular}{cc}
+\begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.8289);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (0.0000,-1.8000);
+\coordinate (B) at (0.6156,-1.6914);
+\coordinate (C) at (1.1570,-1.3789);
+\coordinate (D) at (-1.1570,-1.3789);
+\coordinate (P) at (0.4018,-1.6537);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (-1.3769,-1.6409) {D};
+\node[font=\small] at (-0.0000,-2.1420) {A};
+\node[font=\small] at (0.7326,-2.0128) {B};
+\node[font=\small] at (1.3769,-1.6409) {C};
+\end{tikzpicture} & \begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.6070);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (-0.9000,-1.5588);
+\coordinate (B) at (0.3126,-1.7727);
+\coordinate (C) at (1.3789,-1.1570);
+\coordinate (D) at (-1.3789,-1.1570);
+\coordinate (P) at (-0.4789,-1.4846);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (-1.6409,-1.3769) {D};
+\node[font=\small] at (-1.0710,-1.8550) {A};
+\node[font=\small] at (0.3720,-2.1095) {B};
+\node[font=\small] at (1.6409,-1.3769) {C};
+\end{tikzpicture}\\
+$x=10^\circ$：$\mathrm{AC}\approx0.684$，$S\approx0.171$ & $x=20^\circ$：$\mathrm{AC}\approx1.286$，$S\approx0.321$\\[10pt]
+\begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.4304);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (-1.3989,-1.1328);
+\coordinate (B) at (0.0942,-1.7975);
+\coordinate (C) at (1.5096,-0.9804);
+\coordinate (D) at (-1.5096,-0.9804);
+\coordinate (P) at (-1.2280,-1.1238);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (-1.9001,-0.9887) {D};
+\node[font=\small] at (-1.5275,-1.5016) {A};
+\node[font=\small] at (0.1121,-2.1391) {B};
+\node[font=\small] at (1.7964,-1.1666) {C};
+\end{tikzpicture} & \begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,-0.3500);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (-1.5588,-0.9000);
+\coordinate (B) at (0.0000,-1.8000);
+\coordinate (C) at (1.5588,-0.9000);
+\coordinate (D) at (-1.5588,-0.9000);
+\draw[thick,dashed] (A)--(B)--(C)--(D)--cycle;
+\draw[red,very thick,dashed] (A)--(C);
+\node[font=\small] at (-1.8550,-1.0710) {A$=$D};
+\node[font=\small] at (-0.0000,-2.1420) {B};
+\node[font=\small] at (1.8550,-1.0710) {C};
+\end{tikzpicture}\\
+$x=27^\circ$：$\mathrm{AC}\approx1.618$，$S\approx0.405$ & $x=30^\circ$：D$=$A で三角形に退化（$\mathrm{AC}=\sqrt3$）
+\end{tabular}
+\end{center}
+
+$S=\mathrm{AC}\sin150^\circ\sin30^\circ=\dfrac{\mathrm{AC}}{4}$ は $\dfrac{\sqrt3}{4}$ に近づくだけで到達せず，最大値は存在しない．
+
+\paragraph{比較：$\alpha=\beta=60^\circ$（最大値が存在する場合）．}
+$\angle\mathrm{ABC}=120^\circ-2x$ で，$0^\circ<x<60^\circ$ の範囲に $x=15^\circ$（$\angle\mathrm{ABC}=90^\circ$）が含まれる．このとき AC は直径になり，$S=2\sin60^\circ\sin60^\circ=\dfrac32$ が最大値である．
+\begin{center}
+\begin{tikzpicture}
+\clip (-2.3000,-2.3000) rectangle (2.3000,1.0159);
+\draw[gray!70] (0,0) circle (1.8000);
+\coordinate (A) at (1.7387,0.4659);
+\coordinate (B) at (-1.7387,0.4659);
+\coordinate (C) at (-1.7387,-0.4659);
+\coordinate (D) at (0.4659,-1.7387);
+\coordinate (P) at (-1.0038,-0.2690);
+\draw[thick] (A)--(B)--(C)--(D)--cycle; \draw (B)--(D); \draw[red,very thick] (A)--(C);
+\pic[draw=blue,angle radius=4.5mm,angle eccentricity=1.6,"{\scriptsize$\alpha$}",blue] {angle=B--A--D};
+\pic[draw=orange!80!black,angle radius=3mm,angle eccentricity=1.8,"{\scriptsize$\beta$}",orange!80!black] {angle=D--P--A};
+\node[font=\small] at (2.0690,0.5544) {A};
+\node[font=\small] at (-2.0690,0.5544) {B};
+\node[font=\small] at (-2.0690,-0.5544) {C};
+\node[font=\small] at (0.5544,-2.0690) {D};
+\end{tikzpicture}\\
+$x=15^\circ$：$\mathrm{AC}=2$（直径），$S=1.5$
+\end{center}
+
+\paragraph{グラフで見る．}
+AC $=2\sin\angle\mathrm{ABC}$ のグラフに，各例で $\angle\mathrm{ABC}$ が動ける範囲（両端を含まない）を重ねる．山頂 $90^\circ$ が範囲に入るかどうかで結論が分かれる．
+\begin{center}
+\begin{tikzpicture}
+  \fill[green!12] (0,0) rectangle (6,2.9);
+  \draw[->] (0,0)--(9.7,0) node[right] {$\angle\mathrm{ABC}$};
+  \draw[->] (0,0)--(0,3.3) node[left] {AC};
+  \foreach \p in {60,90,120,180} \draw (\p/20,0.06)--(\p/20,-0.06) node[below] {\small $\p^\circ$};
+  \draw[dashed,gray] (0,2.8) node[left] {\small $2$} -- (4.5,2.8);
+  \draw[dashed,gray] (0,2.4249) node[left] {\small $\sqrt3$} -- (6,2.4249);
+  \draw[dashed,gray] (4.5,0)--(4.5,2.8);
+  \draw[thick,domain=0:180,samples=91,variable=\p] plot ({\p/20},{2.8*sin(\p)});
+  \draw[blue,line width=2pt,domain=0:60,samples=31,variable=\p] plot ({\p/20},{2.8*sin(\p)});
+  \draw[red,line width=2pt,domain=120:180,samples=31,variable=\p] plot ({\p/20},{2.8*sin(\p)});
+  \fill[green!50!black] (4.5,2.8) circle (2.2pt) node[above] {\small 比較：取れる};
+  \draw[blue,fill=white,thick] (3,2.4249) circle (2.4pt);
+  \draw[red,fill=white,thick] (6,2.4249) circle (2.4pt);
+  \node[blue] (l1) at (2.1,3.7) {\small 例1：近づくが取れない};
+  \draw[blue,->] (l1.south) -- (2.92,2.55);
+  \node[red] (l2) at (7.1,3.7) {\small 例2：近づくが取れない};
+  \draw[red,->] (l2.south) -- (6.08,2.55);
+  % 範囲バー
+  \draw[green!50!black,line width=2pt] (0,-0.75)--(6,-0.75);
+  \draw[green!50!black,fill=white,thick] (0,-0.75) circle (2.2pt) (6,-0.75) circle (2.2pt);
+  \node[green!50!black,right] at (9.2,-0.75) {\small 比較 $(0^\circ,120^\circ)$};
+  \draw[blue,line width=2pt] (0,-1.15)--(3,-1.15);
+  \draw[blue,fill=white,thick] (0,-1.15) circle (2.2pt) (3,-1.15) circle (2.2pt);
+  \node[blue,right] at (9.2,-1.15) {\small 例1 $(0^\circ,60^\circ)$};
+  \draw[red,line width=2pt] (6,-1.55)--(9,-1.55);
+  \draw[red,fill=white,thick] (6,-1.55) circle (2.2pt) (9,-1.55) circle (2.2pt);
+  \node[red,right] at (9.2,-1.55) {\small 例2 $(120^\circ,180^\circ)$};
+\end{tikzpicture}
+\end{center}
+例1は範囲が山頂の左側だけ，例2は右側だけにあり，どちらも AC は範囲の端（退化した三角形）に向かって単調に大きくなる．端は含まれないので最大値がない．
+
+\paragraph{残りの型．}
+$\alpha+\beta\ge270^\circ$（例：$\alpha=\beta=150^\circ$）では，$\angle\mathrm{ABC}=300^\circ-2x$ と $\angle\mathrm{ABC}<180^\circ$ から $120^\circ<x<150^\circ$，よって $0^\circ<\angle\mathrm{ABC}<60^\circ$ となり例1と同じく山頂の左側に収まる．AC を大きくすると $x\to120^\circ$ で A と B が一致する方向に退化し，やはり最大値は存在しない．
+
+\paragraph{ポイント．}
+(1) は対角線と交角だけで面積が決まる公式，(2) は「BD は $\alpha$ だけで決まる」ことを見抜いて AC の最大化に帰着させるのが要点．AC の最大は直径 $2$ だが，$\alpha,\beta$ を固定すると AC を直径にできない場合があるので，円周角を弧で表して $\angle\mathrm{ABC}=90^\circ$ が実現可能かを調べる．
+
+\end{document}
